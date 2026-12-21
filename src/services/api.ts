@@ -31,7 +31,14 @@ import type {
   UserInvite,
 } from '../types/growth4';
 
+import { handleLocalRequest } from './localBackendFallback';
+
 let inMemoryToken: string | null = null;
+let localFallbackActive = false;
+
+export function isLocalFallbackMode(): boolean {
+  return localFallbackActive;
+}
 
 export function setApiToken(token: string | null) {
   inMemoryToken = token;
@@ -51,7 +58,20 @@ export class ApiError extends Error {
   }
 }
 
+function shouldFallbackToLocal(path: string, status: number): boolean {
+  return (
+    status === 404 &&
+    (path === '/api/auth/auto-enter' ||
+      path === '/api/auth/status' ||
+      path.startsWith('/api/public/'))
+  );
+}
+
 async function request<T = any>(path: string, options: RequestInit = {}): Promise<T> {
+  if (localFallbackActive) {
+    return handleLocalRequest<T>(path, options);
+  }
+
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...((options.headers as Record<string, string>) || {}),
@@ -60,10 +80,28 @@ async function request<T = any>(path: string, options: RequestInit = {}): Promis
     headers['Authorization'] = `Bearer ${inMemoryToken}`;
   }
 
-  const resp = await fetch(path, {
-    ...options,
-    headers,
-  });
+  let resp: Response;
+  try {
+    resp = await fetch(path, {
+      ...options,
+      headers,
+    });
+  } catch (err) {
+    if (
+      path === '/api/auth/auto-enter' ||
+      path === '/api/auth/status' ||
+      path.startsWith('/api/public/')
+    ) {
+      localFallbackActive = true;
+      return handleLocalRequest<T>(path, options);
+    }
+    throw err;
+  }
+
+  if (shouldFallbackToLocal(path, resp.status)) {
+    localFallbackActive = true;
+    return handleLocalRequest<T>(path, options);
+  }
 
   let data: any = null;
   const text = await resp.text();
