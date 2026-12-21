@@ -23,19 +23,22 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
   const [description, setDescription] = useState('');
   const [status, setStatus] = useState<'planned' | 'approved' | 'paid'>('planned');
 
-  // Revenue calculation based solely on actual paid or renewed deals (no fake numbers)
-  const paidDeals = deals.filter(d => d.stage === 'paid' || d.stage === 'activated' || d.stage === 'renewed');
+  // Revenue calculation based solely on actual non-demo paid or renewed deals
+  const realDeals = deals.filter(d => !d.isDemo);
+  const demoDealsCount = deals.length - realDeals.length;
+  const paidDeals = realDeals.filter(d => d.stage === 'paid' || d.stage === 'activated' || d.stage === 'renewed');
   const totalActualRevenueKZT = paidDeals.reduce((acc, d) => acc + d.amountKZT, 0);
 
   // Total expenses
   const totalExpensesKZT = expenses.reduce((acc, e) => acc + e.amountKZT, 0);
   const paidExpensesKZT = expenses.filter(e => e.status === 'paid').reduce((acc, e) => acc + e.amountKZT, 0);
 
-  // Unit Economics
+  // Unit Economics (excluding demo/sandbox records)
   const mrrActualKZT = paidDeals.reduce((acc, d) => acc + d.monthlyRevenueKZT, 0);
   const adsExpense = expenses.filter(e => e.category === 'Реклама Meta/Insta').reduce((acc, e) => acc + e.amountKZT, 0);
   const paidClientsCount = paidDeals.length;
   const cacKZT = paidClientsCount > 0 ? Math.round(adsExpense / paidClientsCount) : 0;
+  void demoDealsCount;
 
   const handleCreateExpense = () => {
     if (!description.trim() || amountKZT <= 0) {

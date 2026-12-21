@@ -9,13 +9,21 @@ interface AnalyticsViewProps {
   tasks: Task[];
   deals: Deal[];
   expenses: ExpenseItem[];
+  serverRevenueKZT?: number;
 }
 
 export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
   tasks,
   deals,
-  expenses
+  expenses,
+  serverRevenueKZT = 0
 }) => {
+  const realDeals = deals.filter(d => !d.isDemo);
+  const realPaidRevenueKZT = realDeals
+    .filter(d => d.stage === 'paid' || d.stage === 'activated' || d.stage === 'renewed')
+    .reduce((acc, d) => acc + d.amountKZT, 0);
+  const displayedRealRevenueKZT = Math.max(realPaidRevenueKZT, serverRevenueKZT);
+  void expenses;
   // Weekly ritual state
   const [accelerateChannel, setAccelerateChannel] = useState('Meta Ads Click-to-WhatsApp (после первого теста)');
   const [pauseChannel, setPauseChannel] = useState('Массовые холодные звонки по справочникам (запрещено политикой)');
@@ -68,20 +76,20 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
           <span className="text-xs font-semibold text-slate-400">2. Уровень конверсий (Funnel)</span>
           <div className="text-2xl font-extrabold text-indigo-400 font-mono">
-            {deals.filter(d => d.stage === 'trial' || d.stage === 'demo_completed').length}
+            {realDeals.filter(d => d.stage === 'trial' || d.stage === 'demo_completed').length}
           </div>
           <div className="text-xs text-slate-400">
-            Квалифицированных демо и пилотов в CRM
+            Реальных демо и пилотов в CRM (демо исключены)
           </div>
         </div>
 
         <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
           <span className="text-xs font-semibold text-slate-400">3. Уровень денег (Business)</span>
           <div className="text-2xl font-extrabold text-emerald-400 font-mono">
-            0 ₸
+            {displayedRealRevenueKZT.toLocaleString('ru-RU')} ₸
           </div>
           <div className="text-xs text-slate-400">
-            Фактическая выручка (цель: 5–10 клиентов к 30 дню)
+            Подтверждённая выручка без учебных записей
           </div>
         </div>
       </div>
