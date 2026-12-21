@@ -23,6 +23,8 @@ import {
   GraduationCap,
   Landmark,
   Bell,
+  Presentation,
+  Network,
 } from 'lucide-react';
 
 import { StorageService, AppSettings } from './services/storage';
@@ -59,7 +61,7 @@ import { SettingsView } from './components/SettingsView';
 import { MenuView } from './components/MenuView';
 import { TaskDetailModal } from './components/TaskDetailModal';
 
-// Growth OS 4.0 Modules
+// Growth OS Core Modules
 import { AuthGateView } from './components/AuthGateView';
 import { PublicPartnersPage } from './components/PublicPartnersPage';
 import { PublicDemoPage } from './components/PublicDemoPage';
@@ -77,88 +79,100 @@ import { AiAssistantView } from './components/AiAssistantView';
 import { TeamAccessView } from './components/TeamAccessView';
 import { GlobalSearchModal } from './components/GlobalSearchModal';
 
+// Growth OS 5.0 Visual Modules
+import { GrowthLogoMark } from './components/GrowthIllustrations';
+import { InteractiveClientDemoModal } from './components/InteractiveClientDemoModal';
+import { OnboardingTourModal } from './components/OnboardingTourModal';
+import { CompanyMapView } from './components/CompanyMapView';
+
 import { getAtyrauDateString, CAMPAIGN_START_DATE, CAMPAIGN_END_DATE } from './utils/dateUtils';
 
 type NavGroup = {
   label: string;
-  items: Array<{ id: string; label: string; icon: React.ComponentType<{ className?: string }>; roles?: string[] }>;
+  items: Array<{ id: string; label: string; icon: React.ComponentType<{ className?: string }> }>;
 };
 
 const SIDEBAR_GROUPS: NavGroup[] = [
   {
-    label: '1. Главное',
+    label: 'Главное',
     items: [
       { id: 'hq', label: 'Кабинет руководителя', icon: Compass },
-      { id: 'overview', label: 'Карта 90 дней (v3)', icon: BarChart3 },
-      { id: 'today', label: 'Сегодня', icon: CalendarCheck2 },
-      { id: 'delegation', label: 'Поручения', icon: ClipboardList },
+      { id: 'today', label: 'Мой день', icon: CalendarCheck2 },
+      { id: 'delegation', label: 'Команда и поручения', icon: ClipboardList },
+      { id: 'company-map', label: 'Как работает компания', icon: Network },
     ],
   },
   {
-    label: '2. Продажи',
+    label: 'Продажи и клиенты',
     items: [
-      { id: 'sales-field', label: 'Территории, визиты, QR', icon: MapPin },
-      { id: 'crm', label: 'CRM-сделки (v3)', icon: Users },
+      { id: 'sales-field', label: 'Маршруты и точки', icon: MapPin },
+      { id: 'client-demo', label: 'Показать клиенту', icon: Presentation },
+      { id: 'crm', label: 'CRM и сделки', icon: Users },
     ],
   },
   {
-    label: '3. Партнёры',
+    label: 'Партнёры и обучение',
     items: [
       { id: 'partners-academy', label: 'Академия и заявки', icon: GraduationCap },
-      { id: 'partners', label: 'Реестр партнёров (v3)', icon: Users },
+      { id: 'partners', label: 'Реестр партнёров', icon: Users },
     ],
   },
   {
-    label: '4. Внедрение и продукт',
+    label: 'Продукт и внедрение',
     items: [
-      { id: 'onboarding', label: 'Запуски и готовность 6AI', icon: Layers },
-      { id: 'product_eng', label: 'Product Engineering (v3)', icon: Cpu },
+      { id: 'onboarding', label: 'Запуски и готовность', icon: Layers },
+      { id: 'product_eng', label: 'Разработка продукта', icon: Cpu },
     ],
   },
   {
-    label: '5. Маркетинг и рост',
+    label: 'Продвижение',
     items: [
-      { id: 'marketing', label: 'Реклама, контент, авто', icon: Megaphone },
-      { id: 'events', label: 'Мероприятия (v3)', icon: CalendarCheck2 },
+      { id: 'marketing', label: 'Реклама и контент', icon: Megaphone },
+      { id: 'events', label: 'Мероприятия', icon: CalendarCheck2 },
     ],
   },
   {
-    label: '6. Финансы',
+    label: 'Финансы',
     items: [
-      { id: 'commissions', label: 'Комиссии и экономика', icon: Wallet },
-      { id: 'finance', label: 'Расходы (v3)', icon: Wallet },
-      { id: 'analytics', label: 'Аналитика (v3)', icon: BarChart3 },
+      { id: 'commissions', label: 'Комиссии и доход', icon: Wallet },
+      { id: 'finance', label: 'Расходы', icon: Wallet },
+      { id: 'analytics', label: 'Аналитика', icon: BarChart3 },
     ],
   },
   {
-    label: '7. Расширение и гранты',
+    label: 'Масштабирование и гранты',
     items: [
       { id: 'scaling', label: 'Города и страны', icon: Globe },
-      { id: 'opportunities', label: 'Гранты и конкурсы', icon: Landmark },
-      { id: 'hiring', label: 'Найм и часы', icon: Briefcase },
+      { id: 'opportunities', label: 'Гранты и субсидии', icon: Landmark },
+      { id: 'hiring', label: 'Найм и загрузка', icon: Briefcase },
     ],
   },
   {
-    label: '8. Компания и знания',
+    label: 'План и база знаний',
     items: [
-      { id: 'roadmap', label: 'План 90 дней (237 задач)', icon: Layers },
-      { id: 'company_ops', label: 'Юридическое и риски', icon: Shield },
+      { id: 'overview', label: 'Карта развития', icon: BarChart3 },
+      { id: 'roadmap', label: 'План на 90 дней', icon: Layers },
+      { id: 'company_ops', label: 'Юридические задачи', icon: Shield },
       { id: 'playbooks', label: 'База знаний', icon: BookOpen },
     ],
   },
   {
-    label: '9. Система и AI',
+    label: 'Система и AI',
     items: [
       { id: 'ai-assistant', label: 'AI-помощник', icon: Sparkles },
-      { id: 'team-access', label: 'Команда и доступ', icon: Shield },
-      { id: 'settings', label: 'Настройки PWA', icon: Settings },
+      { id: 'team-access', label: 'Доступ и данные', icon: Shield },
+      { id: 'settings', label: 'Настройки', icon: Settings },
     ],
   },
 ];
 
 export default function App() {
   // Public route handling (/partners and /demo/:niche?ref=CODE)
-  const [publicRoute, setPublicRoute] = useState<{ view: 'none' | 'partners' | 'demo'; niche?: string; refCode?: string }>(() => {
+  const [publicRoute, setPublicRoute] = useState<{
+    view: 'none' | 'partners' | 'demo';
+    niche?: string;
+    refCode?: string;
+  }>(() => {
     const path = window.location.pathname;
     if (path === '/partners') return { view: 'partners' };
     if (path.startsWith('/demo/')) {
@@ -178,11 +192,23 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
 
-  // Navigation & Legacy v3 State
+  // Growth OS 5.0 interactive modals & mode
+  const [demoModal, setDemoModal] = useState<{ open: boolean; niche: string; initialTime?: string }>({
+    open: false,
+    niche: 'massage',
+  });
+  const [tourOpen, setTourOpen] = useState(false);
+
+  // Navigation & Existing State
   const [activeTab, setActiveTab] = useState<string>('hq');
   const [selectedRoleFilter, setSelectedRoleFilter] = useState<'all' | 'founder' | 'operations'>('all');
-  const [settings, setSettings] = useState<AppSettings>(StorageService.getSettings());
-  const [theme, setTheme] = useState<'dark' | 'light'>(settings.theme || 'dark');
+  const [settings, setSettings] = useState<AppSettings>(() => StorageService.getSettings());
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    const saved = window.localStorage.getItem('growth_os_5_theme_pref');
+    if (saved === 'dark' || saved === 'light') return saved;
+    return 'light';
+  });
+  const [sandboxMode, setSandboxMode] = useState<boolean>(false);
   const [selectedTaskForModal, setSelectedTaskForModal] = useState<Task | null>(null);
   const [roadmapProjectIdFilter, setRoadmapProjectIdFilter] = useState<string | null>(null);
 
@@ -200,7 +226,7 @@ export default function App() {
   const startDateStr = settings.startDate || CAMPAIGN_START_DATE;
   const endDateStr = settings.endDate || CAMPAIGN_END_DATE;
 
-  // Load local v3 state on mount
+  // Load local data on mount
   useEffect(() => {
     setTasks(StorageService.getTasks());
     setDeals(StorageService.getDeals(true));
@@ -214,7 +240,6 @@ export default function App() {
     const loadedSettings = StorageService.getSettings();
     setSettings(loadedSettings);
     setSelectedRoleFilter(loadedSettings.selectedRoleFilter || 'all');
-    setTheme(loadedSettings.theme || 'dark');
   }, []);
 
   // Automatically enter workspace without password (personal Founder & Operations mode)
@@ -231,7 +256,6 @@ export default function App() {
         setServerData(stateRes.data);
       })
       .catch(() => {
-        // Fallback: keep login screen available if server is unreachable
         api.authStatus()
           .then(s => {
             setNeedsSetup(s.needsSetup);
@@ -269,7 +293,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Theme sync
+  // Sync Tailwind dark class on <html>
   useEffect(() => {
     if (theme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -328,7 +352,17 @@ export default function App() {
   const handleToggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
+    window.localStorage.setItem('growth_os_5_theme_pref', next);
     StorageService.saveSettings({ theme: next });
+  };
+
+  const handleToggleSandbox = (val: boolean) => {
+    setSandboxMode(val);
+    StorageService.saveSettings({ showDemoSandbox: val });
+  };
+
+  const handleOpenClientDemo = (niche = 'massage', initialTime?: string) => {
+    setDemoModal({ open: true, niche, initialTime });
   };
 
   const handleUpdateTaskStatus = (taskId: string, status: TaskStatus, note?: string) => {
@@ -360,17 +394,26 @@ export default function App() {
   };
 
   const handleSaveEvidence = (taskId: string, evidenceNote: string, proofUrl?: string) => {
-    const updated = StorageService.updateTask(taskId, { evidenceNote, proofUrls: proofUrl ? [proofUrl] : [] });
+    const updated = StorageService.updateTask(taskId, {
+      evidenceNote,
+      proofUrls: proofUrl ? [proofUrl] : [],
+    });
     setTasks(updated);
   };
 
   const handleRequestHelp = (taskId: string, note: string) => {
     const task = tasks.find(t => t.id === taskId);
-    const updated = StorageService.updateTask(taskId, { notes: `${task?.notes ? task.notes + '\n' : ''}${note}` });
+    const updated = StorageService.updateTask(taskId, {
+      notes: `${task?.notes ? task.notes + '\n' : ''}${note}`,
+    });
     setTasks(updated);
   };
 
   const navigate = (tabId: string, params?: { projectId?: string }) => {
+    if (tabId === 'client-demo') {
+      handleOpenClientDemo('massage');
+      return;
+    }
     setRoadmapProjectIdFilter(params?.projectId || null);
     setActiveTab(tabId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -396,13 +439,20 @@ export default function App() {
     return <PublicPartnersPage onBackToLogin={backFromPublic} />;
   }
   if (publicRoute.view === 'demo') {
-    return <PublicDemoPage niche={publicRoute.niche || 'massage'} refCode={publicRoute.refCode || ''} onBack={backFromPublic} />;
+    return (
+      <PublicDemoPage
+        niche={publicRoute.niche || 'massage'}
+        refCode={publicRoute.refCode || ''}
+        onBack={backFromPublic}
+      />
+    );
   }
 
   if (!authChecked) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
-        Загрузка Growth OS 4.0...
+      <div className="min-h-screen bg-[#F6F9F6] dark:bg-[#091416] flex flex-col items-center justify-center gap-3 text-[#506864] dark:text-[#9CB7B1] text-sm font-semibold">
+        <GrowthLogoMark className="w-12 h-12" />
+        <span>Открываем 6AI Growth OS...</span>
       </div>
     );
   }
@@ -428,19 +478,27 @@ export default function App() {
   const realDealsCount = deals.filter(d => !d.isDemo).length;
 
   return (
-    <div className={`min-h-screen flex transition-colors duration-200 ${theme === 'dark' ? 'bg-[#090e1c] text-slate-100' : 'bg-slate-100 text-slate-900'}`}>
+    <div className="min-h-screen flex bg-[#F6F9F6] dark:bg-[#091416] text-[#122F33] dark:text-[#EDF6F3] transition-colors duration-200">
       <OfflineIndicator />
 
-      {/* Desktop Collapsible Sidebar (9 structured groups) */}
-      <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0c1322] h-screen sticky top-0">
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800">
-          <div className="text-sm font-bold text-slate-900 dark:text-white tracking-tight">Growth OS 4.0</div>
-          <div className="text-[11px] text-emerald-600 dark:text-emerald-400 truncate">{ROLE_LABELS[user.role]}</div>
+      {/* Desktop Sidebar */}
+      <aside className="hidden lg:flex flex-col w-64 shrink-0 border-r border-[#DBE6E1] dark:border-[#203A3E] bg-white dark:bg-[#112124] h-screen sticky top-0">
+        <div className="p-4 border-b border-[#DBE6E1] dark:border-[#203A3E] flex items-center gap-3">
+          <GrowthLogoMark className="w-9 h-9" />
+          <div className="min-w-0">
+            <div className="text-[15px] font-extrabold text-[#122F33] dark:text-[#EDF6F3] tracking-tight leading-none">
+              Growth OS
+            </div>
+            <div className="text-[11px] font-semibold text-[#007459] dark:text-[#6EE7B7] truncate mt-1">
+              {ROLE_LABELS[user.role]}
+            </div>
+          </div>
         </div>
+
         <div className="flex-1 overflow-y-auto p-2.5 space-y-4">
           {SIDEBAR_GROUPS.map(group => (
             <div key={group.label} className="space-y-0.5">
-              <div className="px-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400 mb-1">
+              <div className="px-2.5 text-[11px] font-bold text-[#506864]/80 dark:text-[#9CB7B1]/80 mb-1">
                 {group.label}
               </div>
               {group.items.map(item => {
@@ -451,10 +509,10 @@ export default function App() {
                     key={item.id}
                     type="button"
                     onClick={() => navigate(item.id)}
-                    className={`w-full flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-xs font-medium transition ${
+                    className={`w-full flex items-center gap-2.5 rounded-[12px] px-2.5 py-2 text-[13px] font-semibold transition ${
                       active
-                        ? 'bg-emerald-600 text-white shadow-sm'
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                        ? 'bg-[#007459] text-white shadow-sm'
+                        : 'text-[#506864] dark:text-[#B3CCC6] hover:bg-[#F0F5F1] dark:hover:bg-[#162B2E] hover:text-[#122F33] dark:hover:text-white'
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -465,13 +523,17 @@ export default function App() {
             </div>
           ))}
         </div>
-        <div className="p-3 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
-          <div className="grid grid-cols-2 gap-1 rounded-xl bg-slate-100 dark:bg-slate-900 p-1">
+
+        {/* Family Role Switcher (passwordless personal mode) */}
+        <div className="p-3 border-t border-[#DBE6E1] dark:border-[#203A3E] space-y-2 text-xs">
+          <div className="grid grid-cols-2 gap-1 rounded-[12px] bg-[#F0F5F1] dark:bg-[#0B181A] p-1">
             <button
               type="button"
               onClick={() => void switchFamilyRole('founder')}
-              className={`rounded-lg py-1.5 text-[11px] font-semibold transition ${
-                user.role === 'founder' ? 'bg-emerald-600 text-white' : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+              className={`rounded-[9px] py-1.5 text-[11px] font-bold transition ${
+                user.role === 'founder'
+                  ? 'bg-[#007459] text-white shadow-sm'
+                  : 'text-[#506864] dark:text-[#9CB7B1] hover:text-[#122F33] dark:hover:text-white'
               }`}
             >
               Founder
@@ -479,20 +541,27 @@ export default function App() {
             <button
               type="button"
               onClick={() => void switchFamilyRole('operations')}
-              className={`rounded-lg py-1.5 text-[11px] font-semibold transition ${
-                user.role === 'operations' ? 'bg-emerald-600 text-white' : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+              className={`rounded-[9px] py-1.5 text-[11px] font-bold transition ${
+                user.role === 'operations'
+                  ? 'bg-[#007459] text-white shadow-sm'
+                  : 'text-[#506864] dark:text-[#9CB7B1] hover:text-[#122F33] dark:hover:text-white'
               }`}
             >
               Супруга
             </button>
           </div>
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center justify-between gap-2 px-1">
             <div className="truncate">
-              <div className="font-semibold text-slate-900 dark:text-white truncate">{user.fullName}</div>
-              <div className="text-[10px] text-slate-500 truncate">Вход без пароля</div>
+              <div className="font-bold text-[#122F33] dark:text-[#EDF6F3] truncate">{user.fullName}</div>
+              <div className="text-[10px] text-[#506864] dark:text-[#9CB7B1] truncate">Свободный вход</div>
             </div>
-            <button type="button" onClick={handleLogout} title="Экран входа" className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-              <LogOut className="w-3.5 h-3.5" />
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Экран входа"
+              className="p-1.5 rounded-[10px] text-[#506864] hover:text-[#C83D47] hover:bg-[#F0F5F1] dark:hover:bg-[#162B2E]"
+            >
+              <LogOut className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -500,103 +569,162 @@ export default function App() {
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Compact Top Bar */}
-        <header className="sticky top-0 z-30 h-14 border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#0c1322]/90 backdrop-blur px-3 sm:px-6 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
-            <span className="lg:hidden text-sm font-bold text-slate-900 dark:text-white truncate">Growth OS 4.0</span>
+        {/* Clean Bright Top Header matching reference screenshot */}
+        <header className="sticky top-0 z-30 h-16 border-b border-[#DBE6E1] dark:border-[#203A3E] bg-white/95 dark:bg-[#112124]/95 backdrop-blur px-4 sm:px-6 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex lg:hidden items-center gap-2.5 shrink-0">
+              <GrowthLogoMark className="w-9 h-9" />
+              <span className="text-[17px] font-extrabold text-[#122F33] dark:text-[#EDF6F3] whitespace-nowrap">
+                Growth OS
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="hidden sm:inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-3 py-1.5 text-xs text-slate-500 hover:border-emerald-500"
+              className="hidden sm:inline-flex items-center gap-2 rounded-[12px] border border-[#DBE6E1] dark:border-[#203A3E] bg-[#F6F9F6] dark:bg-[#0B181A] px-3.5 py-2 text-xs font-semibold text-[#506864] dark:text-[#9CB7B1] hover:border-[#007459] min-h-[40px]"
             >
-              <Search className="w-3.5 h-3.5" />
-              <span>Поиск (Ctrl+K)...</span>
+              <Search className="w-4 h-4" />
+              <span>Поиск по системе...</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <div className="flex lg:hidden rounded-xl bg-slate-100 dark:bg-slate-900 p-0.5 border border-slate-200 dark:border-slate-700 text-[11px]">
+          <div className="flex items-center gap-2 shrink-0">
+            {sandboxMode && (
+              <button
+                type="button"
+                onClick={() => handleToggleSandbox(false)}
+                className="hidden sm:inline-flex items-center rounded-[12px] bg-[#DBF5E9] dark:bg-[#123B32] px-3.5 py-2 text-xs font-extrabold text-[#005E48] dark:text-[#6EE7B7] whitespace-nowrap"
+              >
+                Учебный пример
+              </button>
+            )}
+            <div className="flex lg:hidden rounded-[12px] bg-[#F0F5F1] dark:bg-[#0B181A] p-0.5 text-[11px] font-bold">
               <button
                 type="button"
                 onClick={() => void switchFamilyRole('founder')}
-                className={`px-2 py-1 rounded-lg font-semibold ${user.role === 'founder' ? 'bg-emerald-600 text-white' : 'text-slate-500'}`}
+                className={`px-2.5 py-1.5 rounded-[9px] ${
+                  user.role === 'founder' ? 'bg-[#007459] text-white' : 'text-[#506864] dark:text-[#9CB7B1]'
+                }`}
               >
                 Я
               </button>
               <button
                 type="button"
                 onClick={() => void switchFamilyRole('operations')}
-                className={`px-2 py-1 rounded-lg font-semibold ${user.role === 'operations' ? 'bg-emerald-600 text-white' : 'text-slate-500'}`}
+                className={`px-2.5 py-1.5 rounded-[9px] ${
+                  user.role === 'operations' ? 'bg-[#007459] text-white' : 'text-[#506864] dark:text-[#9CB7B1]'
+                }`}
               >
-                Супруга
+                Супр.
               </button>
             </div>
-            <button type="button" onClick={() => setSearchOpen(true)} className="sm:hidden p-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-500">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              className="sm:hidden min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[12px] border border-[#DBE6E1] dark:border-[#203A3E] text-[#506864] dark:text-[#9CB7B1]"
+              aria-label="Поиск"
+            >
               <Search className="w-4 h-4" />
             </button>
-            <button type="button" onClick={() => navigate('ai-assistant')} className="inline-flex items-center gap-1 rounded-xl bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 px-2.5 py-1.5 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
+            <button
+              type="button"
+              onClick={() => navigate('ai-assistant')}
+              className="inline-flex items-center gap-1.5 rounded-[12px] bg-[#DBF5E9] dark:bg-[#123B32] text-[#005E48] dark:text-[#6EE7B7] px-3 py-2 text-xs font-bold min-h-[40px] whitespace-nowrap"
+            >
+              <Sparkles className="w-4 h-4" />
               <span className="hidden sm:inline">AI</span>
             </button>
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setNotifOpen(v => !v)}
-                className="relative p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300"
+                className="relative min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[12px] border border-[#DBE6E1] dark:border-[#203A3E] text-[#122F33] dark:text-[#EDF6F3] hover:bg-[#F0F5F1] dark:hover:bg-[#162B2E]"
+                aria-label="Уведомления"
               >
                 <Bell className="w-4 h-4" />
                 {unreadNotifs.length > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-[#C83D47] text-white text-[9px] font-bold flex items-center justify-center tabular-nums">
                     {unreadNotifs.length}
                   </span>
                 )}
               </button>
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 max-w-[90vw] rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 shadow-2xl p-3 space-y-2 z-50">
-                  <div className="flex items-center justify-between text-xs font-bold">
+                <div className="absolute right-0 mt-2 w-80 max-w-[90vw] rounded-[18px] border border-[#DBE6E1] dark:border-[#203A3E] bg-white dark:bg-[#112124] shadow-xl p-3 space-y-2 z-50">
+                  <div className="flex items-center justify-between text-xs font-extrabold">
                     <span>Уведомления ({unreadNotifs.length})</span>
-                    <button type="button" onClick={() => setNotifOpen(false)} className="text-slate-400">✕</button>
+                    <button
+                      type="button"
+                      onClick={() => setNotifOpen(false)}
+                      className="text-[#506864] dark:text-[#9CB7B1] px-1"
+                    >
+                      ✕
+                    </button>
                   </div>
                   <div className="max-h-72 overflow-y-auto space-y-1.5">
-                    {serverData.notifications.slice(0, 10).map(n => (
-                      <button
-                        key={n.id}
-                        type="button"
-                        onClick={async () => {
-                          await api.markNotificationRead(n.id);
-                          await refreshServerState();
-                          if (n.linkTab) navigate(n.linkTab);
-                          setNotifOpen(false);
-                        }}
-                        className={`w-full text-left rounded-xl p-2.5 text-xs ${n.read ? 'opacity-60' : 'bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800'}`}
-                      >
-                        <div className="font-semibold text-slate-900 dark:text-white">{n.title}</div>
-                        <div className="text-[11px] text-slate-500 mt-0.5">{n.message}</div>
-                      </button>
-                    ))}
+                    {serverData.notifications.length === 0 ? (
+                      <div className="text-xs text-[#506864] dark:text-[#9CB7B1] py-4 text-center">
+                        Новых уведомлений нет
+                      </div>
+                    ) : (
+                      serverData.notifications.slice(0, 10).map(n => (
+                        <button
+                          key={n.id}
+                          type="button"
+                          onClick={async () => {
+                            await api.markNotificationRead(n.id);
+                            await refreshServerState();
+                            if (n.linkTab) navigate(n.linkTab);
+                            setNotifOpen(false);
+                          }}
+                          className={`w-full text-left rounded-[12px] p-2.5 text-xs ${
+                            n.read
+                              ? 'opacity-60'
+                              : 'bg-[#F6F9F6] dark:bg-[#0B181A] border border-[#DBE6E1] dark:border-[#203A3E]'
+                          }`}
+                        >
+                          <div className="font-bold text-[#122F33] dark:text-[#EDF6F3]">{n.title}</div>
+                          <div className="text-[11px] text-[#506864] dark:text-[#9CB7B1] mt-0.5">{n.message}</div>
+                        </button>
+                      ))
+                    )}
                   </div>
                 </div>
               )}
             </div>
-            <button type="button" onClick={handleToggleTheme} className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300">
+            <button
+              type="button"
+              onClick={handleToggleTheme}
+              className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-[12px] border border-[#DBE6E1] dark:border-[#203A3E] text-[#122F33] dark:text-[#EDF6F3] hover:bg-[#F0F5F1] dark:hover:bg-[#162B2E]"
+              aria-label="Переключить тему"
+            >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </button>
-            <button type="button" onClick={handleLogout} className="lg:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500" title="Выйти">
-              <LogOut className="w-4 h-4" />
             </button>
           </div>
         </header>
 
-        <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-6 pb-20 lg:pb-8">
-          {/* Growth OS 4.0 Views */}
+        <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-6 pb-24 lg:pb-10">
           {activeTab === 'hq' && (
             <ExecutiveHqView
               user={user}
               data={serverData}
               onRefresh={refreshServerState}
               onNavigate={navigate}
+              onOpenClientDemo={handleOpenClientDemo}
+              onOpenTour={() => setTourOpen(true)}
               legacyDealsCount={realDealsCount}
               legacyExpensesTotal={realExpensesTotal}
+              sandboxMode={sandboxMode}
+              onToggleSandbox={handleToggleSandbox}
+              activeCity={settings.activeCity || 'Атырау'}
+            />
+          )}
+          {activeTab === 'company-map' && (
+            <CompanyMapView
+              data={serverData}
+              legacyDealsCount={realDealsCount}
+              legacyTasksCount={tasks.length}
+              onNavigate={navigate}
+              onOpenDemo={() => handleOpenClientDemo('massage')}
             />
           )}
           {activeTab === 'delegation' && (
@@ -640,8 +768,6 @@ export default function App() {
               onImportLocalToServer={handleImportLocalToServer}
             />
           )}
-
-          {/* Preserved v3 Views */}
           {activeTab === 'overview' && (
             <GlobalDashboardView
               tasks={tasks}
@@ -731,7 +857,7 @@ export default function App() {
           )}
           {activeTab === 'menu' && (
             <div className="space-y-6">
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {SIDEBAR_GROUPS.flatMap(g => g.items).map(item => {
                   const Icon = item.icon;
                   return (
@@ -739,9 +865,9 @@ export default function App() {
                       key={item.id}
                       type="button"
                       onClick={() => navigate(item.id)}
-                      className="flex items-center gap-2.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 text-left text-xs font-semibold hover:border-emerald-500"
+                      className="gos-card gos-card-interactive flex items-center gap-2.5 p-4 text-left text-xs font-bold"
                     >
-                      <Icon className="w-4 h-4 text-emerald-500 shrink-0" />
+                      <Icon className="w-4 h-4 text-[#007459] dark:text-[#6EE7B7] shrink-0" />
                       <span className="truncate">{item.label}</span>
                     </button>
                   );
@@ -753,7 +879,7 @@ export default function App() {
         </main>
       </div>
 
-      {/* Task Detail Modal (v3) */}
+      {/* Task Detail Modal */}
       {selectedTaskForModal && (
         <TaskDetailModal
           task={selectedTaskForModal}
@@ -766,11 +892,42 @@ export default function App() {
         />
       )}
 
+      {/* Client-Facing Interactive Demo Modal */}
+      <InteractiveClientDemoModal
+        open={demoModal.open}
+        initialNiche={demoModal.niche}
+        initialTime={demoModal.initialTime}
+        onClose={() => setDemoModal(prev => ({ ...prev, open: false }))}
+        onOutcomeSelected={async (outcome, nicheLabel) => {
+          try {
+            await api.createDelegatedTask({
+              title: `Итог демо (${nicheLabel}): ${outcome}`,
+              goal: 'Зафиксировать следующий шаг после показа 6AI',
+              expectedResult: 'Обновлённый статус сделки в CRM',
+              direction: 'Продажи',
+              priority: 'P1',
+            });
+            await refreshServerState();
+          } catch {
+            // ignore
+          }
+        }}
+      />
+
+      {/* 10-Step Interactive Onboarding Tour */}
+      <OnboardingTourModal open={tourOpen} onClose={() => setTourOpen(false)} onNavigate={navigate} />
+
       {/* Global Search Modal */}
       <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} data={serverData} onNavigate={navigate} />
 
       {/* Mobile Bottom Navigation */}
-      <BottomNav activeTab={activeTab} onNavigate={navigate} todayCount={todayTasksCount} userRole={user.role} />
+      <BottomNav
+        activeTab={activeTab}
+        onNavigate={navigate}
+        onOpenClientDemo={() => handleOpenClientDemo('massage')}
+        todayCount={todayTasksCount}
+        userRole={user.role}
+      />
     </div>
   );
 }

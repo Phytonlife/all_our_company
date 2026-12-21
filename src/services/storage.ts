@@ -46,7 +46,7 @@ export interface AppSettings {
 }
 
 const DEFAULT_SETTINGS: AppSettings = {
-  theme: 'dark',
+  theme: 'light',
   language: 'ru',
   founderDailyLimitMinutes: 90,
   operationsDailyLimitMinutes: 35,
