@@ -60,7 +60,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
       case 'blocked':
         return <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">✕ Заблокировано</span>;
       default:
-        return <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-700/60 text-slate-300 border border-slate-600/50">○ Не начато</span>;
+        return <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-700/60 text-[#3B5553] dark:text-[#CBD9D5] border border-slate-600/50">○ Не начато</span>;
     }
   };
 
@@ -123,9 +123,9 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-2xl bg-[#0f172a] border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-2xl bg-[#0f172a] border border-[#DBE6E1] dark:border-[#28484D] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Sticky Header */}
-        <div className="sticky top-0 z-10 flex items-start justify-between p-4 sm:p-5 bg-[#131f37] border-b border-slate-700/80">
+        <div className="sticky top-0 z-10 flex items-start justify-between p-4 sm:p-5 bg-[#131f37] border-b border-[#DBE6E1] dark:border-[#28484D]">
           <div className="flex-1 pr-3">
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className={`px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider ${
@@ -135,7 +135,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               }`}>
                 {task.ownerRole === 'founder' ? 'Основатель' : 'Супруга (Operations)'}
               </span>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-[#506864] dark:text-[#9CB7B1]">
                 День {task.dayNumber} · {formatRussianDate(task.scheduledDate)}
               </span>
               {getStatusBadge()}
@@ -146,21 +146,21 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               )}
             </div>
 
-            <h2 className="text-lg sm:text-xl font-bold text-white leading-snug">
+            <h2 className="text-lg sm:text-xl font-bold text-[#122F33] dark:text-white leading-snug">
               {task.title}
             </h2>
-            <div className="text-xs text-slate-400 mt-1 flex items-center gap-2">
+            <div className="text-xs text-[#506864] dark:text-[#9CB7B1] mt-1 flex items-center gap-2">
               <span>{task.workstream || 'Направление'}</span>
               <span>•</span>
               <span>{task.estimateMinutes} мин.</span>
               <span>•</span>
-              <span className="font-semibold text-slate-300">Приоритет {task.priority}</span>
+              <span className="font-semibold text-[#3B5553] dark:text-[#CBD9D5]">Приоритет {task.priority}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-2">
             {/* Circular mini progress */}
-            <div className="relative w-11 h-11 flex items-center justify-center rounded-full bg-slate-800 border border-slate-700">
+            <div className="relative w-11 h-11 flex items-center justify-center rounded-full bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D]">
               <svg className="w-11 h-11 -rotate-90" viewBox="0 0 36 36">
                 <circle
                   cx="18"
@@ -181,12 +181,12 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                   fill="none"
                 />
               </svg>
-              <span className="absolute text-[10px] font-bold text-white">{progressPct}%</span>
+              <span className="absolute text-[10px] font-bold text-[#122F33] dark:text-white">{progressPct}%</span>
             </div>
 
             <button 
               onClick={onClose}
-              className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+              className="p-2 text-[#506864] dark:text-[#9CB7B1] hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -204,12 +204,12 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
           )}
 
           {/* Section 1: Зачем это? */}
-          <div className="p-4 bg-slate-800/60 border border-slate-700/70 rounded-xl">
-            <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider mb-1.5 flex items-center gap-1.5">
+          <div className="p-4 bg-[#F0F5F1] dark:bg-[#162B2E]/70 border border-slate-700/70 rounded-xl">
+            <h3 className="text-xs uppercase font-bold text-[#506864] dark:text-[#9CB7B1] tracking-wider mb-1.5 flex items-center gap-1.5">
               <Award className="w-4 h-4 text-blue-400" />
               1. Зачем эта задача бизнесу?
             </h3>
-            <p className="text-slate-200 text-sm leading-relaxed">
+            <p className="text-[#122F33] dark:text-[#E2F0EC] text-sm leading-relaxed">
               {guide?.why || task.description || 'Обеспечение операционной готовности и исключение ошибок ручного запуска.'}
             </p>
           </div>
@@ -217,17 +217,17 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
           {/* Section 2: Первое действие и Шаги */}
           <div>
             <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
+              <h3 className="text-xs uppercase font-bold text-[#506864] dark:text-[#9CB7B1] tracking-wider flex items-center gap-1.5">
                 <CheckSquare className="w-4 h-4 text-emerald-400" />
                 2. Что делать по шагам ({completedSteps}/{totalSteps})
               </h3>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-[#506864] dark:text-[#9CB7B1]">
                 {progressPct}% шагов
               </span>
             </div>
 
             {guide?.firstAction && (
-              <div className="mb-3 p-3 bg-indigo-950/40 border border-indigo-500/30 rounded-xl text-indigo-200 text-xs">
+              <div className="mb-3 p-3 bg-[#E2EEFF] dark:bg-[#152D46]/60 border border-indigo-500/30 rounded-xl text-indigo-200 text-xs">
                 <span className="font-bold text-indigo-300 block mb-1">▶ Первое действие на сегодня:</span>
                 {guide.firstAction}
               </div>
@@ -240,13 +240,13 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                   onClick={() => onToggleStep(task.id, step.id, !step.done)}
                   className={`flex items-start gap-3 p-3 rounded-xl border transition-all cursor-pointer ${
                     step.done 
-                      ? 'bg-emerald-950/20 border-emerald-500/30 text-slate-300' 
-                      : 'bg-slate-800/40 border-slate-700/60 hover:border-slate-600 text-white'
+                      ? 'bg-emerald-950/20 border-emerald-500/30 text-[#3B5553] dark:text-[#CBD9D5]' 
+                      : 'bg-[#F0F5F1]/80 dark:bg-[#162B2E]/50 border-[#DBE6E1] dark:border-[#28484D]/70 hover:border-slate-600 text-white'
                   }`}
                 >
                   <button 
                     type="button"
-                    className="mt-0.5 flex-shrink-0 text-slate-400"
+                    className="mt-0.5 flex-shrink-0 text-[#506864] dark:text-[#9CB7B1]"
                   >
                     {step.done ? (
                       <CheckSquare className="w-5 h-5 text-emerald-400" />
@@ -255,10 +255,10 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                     )}
                   </button>
                   <div className="flex-1 text-xs sm:text-sm leading-relaxed">
-                    <span className={`inline-block mr-1 font-semibold ${step.done ? 'text-emerald-400 line-through' : 'text-slate-400'}`}>
+                    <span className={`inline-block mr-1 font-semibold ${step.done ? 'text-emerald-400 line-through' : 'text-[#506864] dark:text-[#9CB7B1]'}`}>
                       Шаг {idx + 1}.
                     </span>
-                    <span className={step.done ? 'line-through text-slate-400' : 'text-slate-100'}>
+                    <span className={step.done ? 'line-through text-slate-400' : 'text-[#122F33] dark:text-[#EDF6F3]'}>
                       {step.title}
                     </span>
                   </div>
@@ -268,8 +268,8 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
           </div>
 
           {/* Section 3: Официальные контакты и ссылки */}
-          <div className="p-4 bg-slate-800/40 border border-slate-700/70 rounded-xl">
-            <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider mb-2.5 flex items-center gap-1.5">
+          <div className="p-4 bg-[#F0F5F1]/80 dark:bg-[#162B2E]/50 border border-slate-700/70 rounded-xl">
+            <h3 className="text-xs uppercase font-bold text-[#506864] dark:text-[#9CB7B1] tracking-wider mb-2.5 flex items-center gap-1.5">
               <ExternalLink className="w-4 h-4 text-cyan-400" />
               3. Официальные источники и контакты
             </h3>
@@ -277,17 +277,17 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             {task.links && task.links.length > 0 ? (
               <div className="space-y-2.5">
                 {task.links.map((link, idx) => (
-                  <div key={idx} className="p-3 bg-slate-900/60 border border-slate-700/50 rounded-lg">
+                  <div key={idx} className="p-3 bg-white/90 dark:bg-[#112124]/75 border border-[#DBE6E1] dark:border-[#28484D]/60 rounded-lg">
                     <div className="flex items-center justify-between mb-1">
                       <span className="font-semibold text-xs text-cyan-300">{link.label}</span>
                       {link.verifiedAsOf && (
-                        <span className="text-[10px] text-slate-400">Проверено {link.verifiedAsOf}</span>
+                        <span className="text-[10px] text-[#506864] dark:text-[#9CB7B1]">Проверено {link.verifiedAsOf}</span>
                       )}
                     </div>
 
                     {link.contact?.address && (
-                      <div className="text-xs text-slate-300 mb-1.5">
-                        📍 <span className="text-slate-400">Адрес:</span> {link.contact.address}
+                      <div className="text-xs text-[#3B5553] dark:text-[#CBD9D5] mb-1.5">
+                        📍 <span className="text-[#506864] dark:text-[#9CB7B1]">Адрес:</span> {link.contact.address}
                       </div>
                     )}
 
@@ -313,7 +313,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                           Позвонить {link.contact.phone}
                         </a>
                       ) : (
-                        <span className="text-[11px] text-slate-400 italic">
+                        <span className="text-[11px] text-[#506864] dark:text-[#9CB7B1] italic">
                           Прямой телефон: уточнить при личном визите
                         </span>
                       )}
@@ -332,7 +332,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                 ))}
               </div>
             ) : (
-              <p className="text-xs text-slate-400 italic">
+              <p className="text-xs text-[#506864] dark:text-[#9CB7B1] italic">
                 Внешние контакты не требуются (внутренняя техническая, продуктовая или плановая задача компании).
               </p>
             )}
@@ -340,9 +340,9 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
 
           {/* Section 4: Готовый пример текста / скрипт */}
           {guide?.example && (
-            <div className="p-4 bg-slate-800/40 border border-slate-700/70 rounded-xl">
+            <div className="p-4 bg-[#F0F5F1]/80 dark:bg-[#162B2E]/50 border border-slate-700/70 rounded-xl">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
+                <h3 className="text-xs uppercase font-bold text-[#506864] dark:text-[#9CB7B1] tracking-wider flex items-center gap-1.5">
                   <Copy className="w-4 h-4 text-purple-400" />
                   4. Готовый пример текста / скрипт
                 </h3>
@@ -356,7 +356,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
                 </button>
               </div>
 
-              <div className="p-3 bg-slate-900/70 border border-slate-700/60 rounded-lg text-xs sm:text-sm text-slate-200 leading-relaxed font-sans select-all whitespace-pre-wrap">
+              <div className="p-3 bg-white/90 dark:bg-[#112124]/80 border border-[#DBE6E1] dark:border-[#28484D]/70 rounded-lg text-xs sm:text-sm text-[#122F33] dark:text-[#E2F0EC] leading-relaxed font-sans select-all whitespace-pre-wrap">
                 {guide.example}
               </div>
               <div className="text-[11px] text-amber-300/80 mt-1.5 italic">
@@ -366,34 +366,34 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
           )}
 
           {/* Section 5: Что должно получиться & Подтверждение */}
-          <div className="p-4 bg-slate-800/40 border border-slate-700/70 rounded-xl space-y-3">
-            <h3 className="text-xs uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
+          <div className="p-4 bg-[#F0F5F1]/80 dark:bg-[#162B2E]/50 border border-slate-700/70 rounded-xl space-y-3">
+            <h3 className="text-xs uppercase font-bold text-[#506864] dark:text-[#9CB7B1] tracking-wider flex items-center gap-1.5">
               <Award className="w-4 h-4 text-amber-400" />
               5. Что должно получиться (Критерий завершения)
             </h3>
 
             {guide?.deliverable && (
-              <div className="text-xs text-slate-200">
+              <div className="text-xs text-[#122F33] dark:text-[#E2F0EC]">
                 <span className="font-bold text-amber-300">Артефакт:</span> {guide.deliverable}
               </div>
             )}
 
             {guide?.qualityGate && (
-              <div className="text-xs text-slate-300 p-2.5 bg-slate-900/60 rounded-lg border border-slate-700/40">
+              <div className="text-xs text-[#3B5553] dark:text-[#CBD9D5] p-2.5 bg-white/90 dark:bg-[#112124]/75 rounded-lg border border-slate-700/40">
                 <span className="font-bold text-emerald-300">Quality Gate:</span> {guide.qualityGate}
               </div>
             )}
 
             {/* Evidence Note Input */}
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">
+              <label className="block text-xs font-semibold text-[#3B5553] dark:text-[#CBD9D5] mb-1">
                 Фактический результат / Ссылка на подтверждение:
               </label>
               <textarea
                 value={evidenceText}
                 onChange={(e) => setEvidenceText(e.target.value)}
                 placeholder="Зафиксируйте результат: что сделано, с кем поговорили, дата следующего шага..."
-                className="w-full h-16 p-2.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+                className="w-full h-16 p-2.5 rounded-lg bg-white/90 dark:bg-[#112124]/90 border border-[#DBE6E1] dark:border-[#28484D] text-xs text-[#122F33] dark:text-white placeholder-[#6B8581] dark:placeholder-[#7A9892] focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -412,7 +412,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
         </div>
 
         {/* Sticky Action Footer */}
-        <div className="sticky bottom-0 z-10 p-3 sm:p-4 bg-[#131f37] border-t border-slate-700/80 flex flex-wrap items-center justify-between gap-2">
+        <div className="sticky bottom-0 z-10 p-3 sm:p-4 bg-[#131f37] border-t border-[#DBE6E1] dark:border-[#28484D] flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <button
               type="button"
@@ -420,7 +420,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
                 task.status === 'in_progress'
                   ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  : 'bg-[#F0F5F1] dark:bg-[#162B2E] text-[#3B5553] dark:text-[#CBD9D5] hover:bg-slate-700'
               }`}
             >
               В работе
@@ -432,7 +432,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
                 task.status === 'waiting_external'
                   ? 'bg-amber-600 text-white'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  : 'bg-[#F0F5F1] dark:bg-[#162B2E] text-[#3B5553] dark:text-[#CBD9D5] hover:bg-slate-700'
               }`}
             >
               Ждём ответ
@@ -444,7 +444,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
               className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors ${
                 task.status === 'blocked'
                   ? 'bg-rose-600 text-white'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                  : 'bg-[#F0F5F1] dark:bg-[#162B2E] text-[#3B5553] dark:text-[#CBD9D5] hover:bg-slate-700'
               }`}
             >
               Блокер
@@ -453,7 +453,7 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
             <button
               type="button"
               onClick={() => setShowPostponeModal(true)}
-              className="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors flex items-center gap-1"
+              className="px-3 py-2 rounded-xl text-xs font-bold bg-[#F0F5F1] dark:bg-[#162B2E] text-[#3B5553] dark:text-[#CBD9D5] hover:bg-slate-700 transition-colors flex items-center gap-1"
             >
               <Clock className="w-3.5 h-3.5" />
               Перенести
@@ -473,31 +473,31 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
         {/* Postpone Sub-Modal */}
         {showPostponeModal && (
           <div className="absolute inset-0 z-20 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-            <div className="w-full max-w-sm p-4 bg-slate-900 border border-slate-700 rounded-xl space-y-3">
-              <h4 className="font-bold text-white text-sm">Перенос срока задачи</h4>
+            <div className="w-full max-w-sm p-4 bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl space-y-3">
+              <h4 className="font-bold text-[#122F33] dark:text-white text-sm">Перенос срока задачи</h4>
               <div>
-                <label className="text-xs text-slate-400 block mb-1">Новая дата (YYYY-MM-DD):</label>
+                <label className="text-xs text-[#506864] dark:text-[#9CB7B1] block mb-1">Новая дата (YYYY-MM-DD):</label>
                 <input 
                   type="date"
                   value={newPostponeDate}
                   onChange={(e) => setNewPostponeDate(e.target.value)}
-                  className="w-full p-2 bg-slate-800 border border-slate-700 rounded-lg text-white text-xs"
+                  className="w-full p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-lg text-[#122F33] dark:text-white text-xs"
                 />
               </div>
               <div>
-                <label className="text-xs text-slate-400 block mb-1">Причина переноса:</label>
+                <label className="text-xs text-[#506864] dark:text-[#9CB7B1] block mb-1">Причина переноса:</label>
                 <textarea
                   value={postponeReason}
                   onChange={(e) => setPostponeReason(e.target.value)}
                   placeholder="Например: ожидание ответа от координатора Hub..."
-                  className="w-full h-16 p-2 bg-slate-800 border border-slate-700 rounded-lg text-white text-xs"
+                  className="w-full h-16 p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-lg text-[#122F33] dark:text-white text-xs"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowPostponeModal(false)}
-                  className="px-3 py-1.5 text-xs text-slate-400 hover:text-white"
+                  className="px-3 py-1.5 text-xs text-[#506864] dark:text-[#9CB7B1] hover:text-white"
                 >
                   Отмена
                 </button>
@@ -516,25 +516,25 @@ export const TaskDetailModal: React.FC<TaskDetailModalProps> = ({
         {/* Blocker Sub-Modal */}
         {showBlockerModal && (
           <div className="absolute inset-0 z-20 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs">
-            <div className="w-full max-w-sm p-4 bg-slate-900 border border-slate-700 rounded-xl space-y-3">
-              <h4 className="font-bold text-white text-sm flex items-center gap-1.5 text-rose-400">
+            <div className="w-full max-w-sm p-4 bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl space-y-3">
+              <h4 className="font-bold text-[#122F33] dark:text-white text-sm flex items-center gap-1.5 text-rose-400">
                 <ShieldAlert className="w-4 h-4" />
                 Фиксация блокера
               </h4>
               <div>
-                <label className="text-xs text-slate-400 block mb-1">Что именно блокирует выполнение?</label>
+                <label className="text-xs text-[#506864] dark:text-[#9CB7B1] block mb-1">Что именно блокирует выполнение?</label>
                 <textarea
                   value={blockerReason}
                   onChange={(e) => setBlockerReason(e.target.value)}
                   placeholder="Опишите причину и кто должен её решить..."
-                  className="w-full h-20 p-2 bg-slate-800 border border-slate-700 rounded-lg text-white text-xs"
+                  className="w-full h-20 p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-lg text-[#122F33] dark:text-white text-xs"
                 />
               </div>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setShowBlockerModal(false)}
-                  className="px-3 py-1.5 text-xs text-slate-400 hover:text-white"
+                  className="px-3 py-1.5 text-xs text-[#506864] dark:text-[#9CB7B1] hover:text-white"
                 >
                   Отмена
                 </button>

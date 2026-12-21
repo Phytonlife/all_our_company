@@ -52,28 +52,28 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between p-4 sm:p-6">
+    <div className="min-h-screen bg-[#F6F9F6] dark:bg-[#091416] text-[#122F33] dark:text-[#EDF6F3] flex flex-col justify-between p-4 sm:p-6">
       <div className="max-w-md w-full mx-auto my-auto space-y-6">
         <div className="text-center space-y-3">
           <div className="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-950/50">
             <ShieldCheck className="w-8 h-8 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-white">Growth OS 4.0</h1>
-            <p className="text-sm text-slate-400 mt-1">
+            <h1 className="text-2xl font-bold tracking-tight text-[#122F33] dark:text-white">Growth OS 4.0</h1>
+            <p className="text-sm text-[#506864] dark:text-[#9CB7B1] mt-1">
               6AI Business Growth System · Закрытая операционная система
             </p>
           </div>
         </div>
 
-        <div className="rounded-3xl border border-slate-800 bg-slate-900/90 p-5 sm:p-6 shadow-2xl space-y-5">
+        <div className="rounded-3xl border border-[#DBE6E1] dark:border-[#203A3E] bg-white/90 dark:bg-[#112124]/90 p-5 sm:p-6 shadow-2xl space-y-5">
           {/* Tabs */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 rounded-xl bg-slate-950 p-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-1.5 rounded-xl bg-[#F6F9F6] dark:bg-[#091416] p-1">
             {needsSetup && (
               <button
                 type="button"
                 onClick={() => { setMode('setup'); setError(''); }}
-                className={`px-3 py-2 rounded-lg text-xs font-medium transition ${mode === 'setup' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}`}
+                className={`px-3 py-2 rounded-lg text-xs font-medium transition ${mode === 'setup' ? 'bg-emerald-600 text-white' : 'text-[#506864] dark:text-[#9CB7B1] hover:text-white'}`}
               >
                 Первый запуск
               </button>
@@ -81,21 +81,21 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
             <button
               type="button"
               onClick={() => { setMode('login'); setError(''); }}
-              className={`px-3 py-2 rounded-lg text-xs font-medium transition ${mode === 'login' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}`}
+              className={`px-3 py-2 rounded-lg text-xs font-medium transition ${mode === 'login' ? 'bg-emerald-600 text-white' : 'text-[#506864] dark:text-[#9CB7B1] hover:text-white'}`}
             >
               Вход
             </button>
             <button
               type="button"
               onClick={() => { setMode('invite'); setError(''); }}
-              className={`px-3 py-2 rounded-lg text-xs font-medium transition ${mode === 'invite' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-white'}`}
+              className={`px-3 py-2 rounded-lg text-xs font-medium transition ${mode === 'invite' ? 'bg-emerald-600 text-white' : 'text-[#506864] dark:text-[#9CB7B1] hover:text-white'}`}
             >
               По коду
             </button>
           </div>
 
           {mode === 'setup' && (
-            <div className="rounded-xl border border-emerald-700/40 bg-emerald-950/30 p-3 text-xs text-emerald-200 leading-relaxed">
+            <div className="rounded-xl border border-emerald-700/40 bg-[#DBF5E9]/80 dark:bg-[#123B32]/50 p-3 text-xs text-emerald-200 leading-relaxed">
               Создайте главный аккаунт основателя. После сохранения первичная настройка автоматически заблокируется.
             </div>
           )}
@@ -107,7 +107,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
           )}
 
           {error && (
-            <div className="flex items-start gap-2 rounded-xl border border-rose-700/50 bg-rose-950/40 p-3 text-xs text-rose-200">
+            <div className="flex items-start gap-2 rounded-xl border border-rose-700/50 bg-[#FDECEC] dark:bg-[#3A191D]/60 p-3 text-xs text-rose-200">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
               <span>{error}</span>
             </div>
@@ -116,34 +116,34 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
           <form onSubmit={handleSubmit} className="space-y-4">
             {mode === 'invite' && (
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">Код приглашения</label>
+                <label className="block text-xs font-medium text-[#3B5553] dark:text-[#CBD9D5] mb-1.5">Код приглашения</label>
                 <input
                   type="text"
                   required
                   value={inviteCode}
                   onChange={e => setInviteCode(e.target.value.toUpperCase())}
                   placeholder="Например: A1B2C3D4"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none uppercase"
+                  className="w-full rounded-xl border border-[#DBE6E1] dark:border-[#28484D] bg-[#F6F9F6] dark:bg-[#091416] px-3.5 py-2.5 text-sm text-[#122F33] dark:text-white placeholder-[#6B8581] dark:placeholder-[#7A9892] focus:border-emerald-500 focus:outline-none uppercase"
                 />
               </div>
             )}
 
             {(mode === 'setup' || mode === 'invite') && (
               <div>
-                <label className="block text-xs font-medium text-slate-300 mb-1.5">Имя и фамилия</label>
+                <label className="block text-xs font-medium text-[#3B5553] dark:text-[#CBD9D5] mb-1.5">Имя и фамилия</label>
                 <input
                   type="text"
                   required
                   value={fullName}
                   onChange={e => setFullName(e.target.value)}
                   placeholder="Например: Асет Нурлан"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                  className="w-full rounded-xl border border-[#DBE6E1] dark:border-[#28484D] bg-[#F6F9F6] dark:bg-[#091416] px-3.5 py-2.5 text-sm text-[#122F33] dark:text-white placeholder-[#6B8581] dark:placeholder-[#7A9892] focus:border-emerald-500 focus:outline-none"
                 />
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">
+              <label className="block text-xs font-medium text-[#3B5553] dark:text-[#CBD9D5] mb-1.5">
                 Email {mode === 'login' && hasEnvPasscode ? '(необязательно для ключа)' : ''}
               </label>
               <input
@@ -153,12 +153,12 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                 onChange={e => setEmail(e.target.value)}
                 placeholder="name@company.kz"
                 autoComplete="email"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#DBE6E1] dark:border-[#28484D] bg-[#F6F9F6] dark:bg-[#091416] px-3.5 py-2.5 text-sm text-[#122F33] dark:text-white placeholder-[#6B8581] dark:placeholder-[#7A9892] focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-slate-300 mb-1.5">Пароль</label>
+              <label className="block text-xs font-medium text-[#3B5553] dark:text-[#CBD9D5] mb-1.5">Пароль</label>
               <input
                 type="password"
                 required
@@ -167,7 +167,7 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
                 onChange={e => setPassword(e.target.value)}
                 placeholder={mode === 'login' ? 'Введите пароль' : 'Минимум 8 символов'}
                 autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none"
+                className="w-full rounded-xl border border-[#DBE6E1] dark:border-[#28484D] bg-[#F6F9F6] dark:bg-[#091416] px-3.5 py-2.5 text-sm text-[#122F33] dark:text-white placeholder-[#6B8581] dark:placeholder-[#7A9892] focus:border-emerald-500 focus:outline-none"
               />
             </div>
 
@@ -200,11 +200,11 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
           <button
             type="button"
             onClick={onOpenPublicPartners}
-            className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/60 hover:bg-slate-900 px-4 py-3 text-left transition"
+            className="flex items-center justify-between rounded-2xl border border-[#DBE6E1] dark:border-[#203A3E] bg-white/90 dark:bg-[#112124]/75 hover:bg-slate-900 px-4 py-3 text-left transition"
           >
             <div>
-              <div className="text-xs font-semibold text-white">Стать партнёром 6AI</div>
-              <div className="text-[11px] text-slate-400">Публичная страница /partners</div>
+              <div className="text-xs font-semibold text-[#122F33] dark:text-white">Стать партнёром 6AI</div>
+              <div className="text-[11px] text-[#506864] dark:text-[#9CB7B1]">Публичная страница /partners</div>
             </div>
             <ExternalLink className="w-4 h-4 text-emerald-400 shrink-0" />
           </button>
@@ -212,11 +212,11 @@ export const AuthGateView: React.FC<AuthGateViewProps> = ({
           <button
             type="button"
             onClick={onOpenPublicDemo}
-            className="flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/60 hover:bg-slate-900 px-4 py-3 text-left transition"
+            className="flex items-center justify-between rounded-2xl border border-[#DBE6E1] dark:border-[#203A3E] bg-white/90 dark:bg-[#112124]/75 hover:bg-slate-900 px-4 py-3 text-left transition"
           >
             <div>
-              <div className="text-xs font-semibold text-white">Демо-презентация</div>
-              <div className="text-[11px] text-slate-400">Предпросмотр /demo/massage</div>
+              <div className="text-xs font-semibold text-[#122F33] dark:text-white">Демо-презентация</div>
+              <div className="text-[11px] text-[#506864] dark:text-[#9CB7B1]">Предпросмотр /demo/massage</div>
             </div>
             <ExternalLink className="w-4 h-4 text-sky-400 shrink-0" />
           </button>

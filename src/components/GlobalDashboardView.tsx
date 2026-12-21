@@ -132,7 +132,7 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
 
     let statusLabel = 'Не начато';
     let statusTone = '#8590a3';
-    let statusClass = 'bg-slate-700/60 text-slate-300';
+    let statusClass = 'bg-slate-700/60 text-[#3B5553] dark:text-[#CBD9D5]';
 
     if (hasBlocked) {
       statusLabel = 'Блокер';
@@ -193,18 +193,18 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
   return (
     <div className="space-y-6 pb-20">
       {/* Top Strategic Header */}
-      <div className="p-4 sm:p-6 bg-gradient-to-br from-[#111a2b] via-[#142138] to-[#0c1322] border border-slate-700/80 rounded-2xl shadow-xl">
+      <div className="p-4 sm:p-6 bg-gradient-to-br from-[#111a2b] via-[#142138] to-[#0c1322] border border-[#DBE6E1] dark:border-[#28484D] rounded-2xl shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xl sm:text-2xl font-black tracking-tight text-white">
+              <span className="text-xl sm:text-2xl font-black tracking-tight text-[#122F33] dark:text-white">
                 Growth OS <span className="text-blue-400">Kazakhstan</span>
               </span>
               <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">
                 Атырау → KZ
               </span>
             </div>
-            <div className="text-xs text-slate-400 mt-0.5">
+            <div className="text-xs text-[#506864] dark:text-[#9CB7B1] mt-0.5">
               Личный операционный штаб управления B2B SaaS
             </div>
           </div>
@@ -212,7 +212,7 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
           <div className="flex items-center gap-2 self-start sm:self-auto">
             <button
               onClick={() => setShowPeriodEditor(!showPeriodEditor)}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F0F5F1] dark:bg-[#162B2E] hover:bg-slate-700 text-[#122F33] dark:text-[#E2F0EC] border border-[#DBE6E1] dark:border-[#28484D] transition-colors flex items-center gap-1.5"
             >
               <Clock className="w-3.5 h-3.5 text-blue-400" />
               <span>{formatShortDate(startDateStr)} — {formatShortDate(endDateStr)}</span>
@@ -230,25 +230,25 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
         </div>
 
         {showPeriodEditor && (
-          <div className="mt-3 p-3 bg-slate-900 border border-slate-700 rounded-xl text-xs space-y-2">
-            <div className="font-bold text-white">Границы 90-дневного плана:</div>
+          <div className="mt-3 p-3 bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl text-xs space-y-2">
+            <div className="font-bold text-[#122F33] dark:text-white">Границы 90-дневного плана:</div>
             <div className="flex flex-wrap gap-2 items-center">
               <div>
-                <span className="text-slate-400 mr-1">Старт:</span>
+                <span className="text-[#506864] dark:text-[#9CB7B1] mr-1">Старт:</span>
                 <input 
                   type="date" 
                   value={tempStart} 
                   onChange={e => setTempStart(e.target.value)} 
-                  className="p-1.5 bg-slate-800 border border-slate-700 rounded text-white" 
+                  className="p-1.5 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded text-[#122F33] dark:text-white" 
                 />
               </div>
               <div>
-                <span className="text-slate-400 mr-1">Финал:</span>
+                <span className="text-[#506864] dark:text-[#9CB7B1] mr-1">Финал:</span>
                 <input 
                   type="date" 
                   value={tempEnd} 
                   onChange={e => setTempEnd(e.target.value)} 
-                  className="p-1.5 bg-slate-800 border border-slate-700 rounded text-white" 
+                  className="p-1.5 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded text-[#122F33] dark:text-white" 
                 />
               </div>
               <button
@@ -268,7 +268,7 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
       {/* Main Grid: Big Ring & 3 KPIs */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Left: Big Circular Progress Ring */}
-        <div className="lg:col-span-6 p-5 sm:p-6 bg-gradient-to-br from-[#121c2e] to-[#0e1625] border border-slate-700/80 rounded-2xl shadow-lg flex flex-col justify-between">
+        <div className="lg:col-span-6 p-5 sm:p-6 bg-gradient-to-br from-[#121c2e] to-[#0e1625] border border-[#DBE6E1] dark:border-[#28484D] rounded-2xl shadow-lg flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-4">
               <span className="px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-500/20 text-blue-300 border border-blue-500/30">
@@ -276,7 +276,7 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
               </span>
               <button
                 onClick={() => setShowLegend(!showLegend)}
-                className="text-xs text-slate-400 hover:text-white flex items-center gap-1"
+                className="text-xs text-[#506864] dark:text-[#9CB7B1] hover:text-white flex items-center gap-1"
               >
                 <Info className="w-3.5 h-3.5" />
                 <span>Легенда статусов</span>
@@ -292,10 +292,10 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
                 }}
               >
                 <div className="absolute inset-3 rounded-full bg-[#111a2c] flex flex-col items-center justify-center text-center p-2">
-                  <span className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                  <span className="text-3xl sm:text-4xl font-black text-[#122F33] dark:text-white tracking-tight">
                     {planProgressPct}%
                   </span>
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+                  <span className="text-[11px] font-bold text-[#506864] dark:text-[#9CB7B1] uppercase tracking-wider mt-0.5">
                     подготовки
                   </span>
                   <span className="text-[10px] text-slate-500 mt-1">
@@ -305,13 +305,13 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
               </div>
 
               <div className="flex-1 text-center sm:text-left space-y-2">
-                <h3 className="text-base sm:text-lg font-bold text-white">
+                <h3 className="text-base sm:text-lg font-bold text-[#122F33] dark:text-white">
                   Подготовка к масштабированию
                 </h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
+                <p className="text-xs text-[#3B5553] dark:text-[#CBD9D5] leading-relaxed">
                   Каждый отмеченный шаг в чек-листах 237 задач честно обновляет готовность. Ожидание внешнего ответа не считается выполнением.
                 </p>
-                <div className="text-xs text-slate-400 pt-1">
+                <div className="text-xs text-[#506864] dark:text-[#9CB7B1] pt-1">
                   Задач полностью закрыто: <span className="font-bold text-white">{doneTasksCount}</span> из <span className="text-white">{totalTasksCount}</span>
                 </div>
               </div>
@@ -319,8 +319,8 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
 
             {/* Collapsible Status Color Legend */}
             {showLegend && (
-              <div className="mt-4 pt-3 border-t border-slate-700/60 text-xs flex flex-wrap gap-2.5">
-                <span className="flex items-center gap-1.5 text-slate-300">
+              <div className="mt-4 pt-3 border-t border-[#DBE6E1] dark:border-[#28484D]/70 text-xs flex flex-wrap gap-2.5">
+                <span className="flex items-center gap-1.5 text-[#3B5553] dark:text-[#CBD9D5]">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#8590a3]" /> Не начато (0%)
                 </span>
                 <span className="flex items-center gap-1.5 text-blue-300">
@@ -344,76 +344,76 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
         </div>
 
         {/* Right: Three Independent Metrics */}
-        <div className="lg:col-span-6 p-5 sm:p-6 bg-gradient-to-br from-[#121c2e] to-[#0e1625] border border-slate-700/80 rounded-2xl shadow-lg flex flex-col justify-between">
+        <div className="lg:col-span-6 p-5 sm:p-6 bg-gradient-to-br from-[#121c2e] to-[#0e1625] border border-[#DBE6E1] dark:border-[#28484D] rounded-2xl shadow-lg flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+              <h3 className="text-sm font-bold text-[#122F33] dark:text-white uppercase tracking-wider">
                 Три независимых показателя компании
               </h3>
-              <span className="text-[11px] text-slate-400">Без вымышленных данных</span>
+              <span className="text-[11px] text-[#506864] dark:text-[#9CB7B1]">Без вымышленных данных</span>
             </div>
 
-            <p className="text-xs text-slate-400 mb-4 leading-relaxed">
+            <p className="text-xs text-[#506864] dark:text-[#9CB7B1] mb-4 leading-relaxed">
               Не путать операционную подготовку с коммерческими продажами. Каждое число берётся строго из своего проверяемого источника.
             </p>
 
             {/* 3 KPI Blocks */}
             <div className="grid grid-cols-3 gap-2.5 mb-4">
               {/* Metric 1 */}
-              <div className="p-3 bg-slate-900/80 border border-slate-700 rounded-xl">
-                <span className="text-[10px] text-slate-400 block mb-1">1. План выполнен</span>
+              <div className="p-3 bg-white/90 dark:bg-[#112124]/85 border border-[#DBE6E1] dark:border-[#28484D] rounded-xl">
+                <span className="text-[10px] text-[#506864] dark:text-[#9CB7B1] block mb-1">1. План выполнен</span>
                 <div className="text-lg sm:text-xl font-black text-blue-400">
                   {planProgressPct}%
                 </div>
-                <div className="text-[10px] text-slate-400 mt-0.5">
+                <div className="text-[10px] text-[#506864] dark:text-[#9CB7B1] mt-0.5">
                   {completedRequiredSteps}/{totalRequiredSteps} шагов
                 </div>
               </div>
 
               {/* Metric 2 */}
-              <div className="p-3 bg-slate-900/80 border border-slate-700 rounded-xl">
-                <span className="text-[10px] text-slate-400 block mb-1">2. Факт выручки</span>
+              <div className="p-3 bg-white/90 dark:bg-[#112124]/85 border border-[#DBE6E1] dark:border-[#28484D] rounded-xl">
+                <span className="text-[10px] text-[#506864] dark:text-[#9CB7B1] block mb-1">2. Факт выручки</span>
                 <div className="text-lg sm:text-xl font-black text-emerald-400">
                   {totalRevenueKZT > 0 ? `${totalRevenueKZT.toLocaleString('ru-RU')} ₸` : '0 ₸'}
                 </div>
-                <div className="text-[10px] text-slate-400 mt-0.5">
+                <div className="text-[10px] text-[#506864] dark:text-[#9CB7B1] mt-0.5">
                   {paidDeals.length} оплат · {completedDemos} демо
                 </div>
               </div>
 
               {/* Metric 3 */}
-              <div className="p-3 bg-slate-900/80 border border-slate-700 rounded-xl">
-                <span className="text-[10px] text-slate-400 block mb-1">3. Готовность</span>
+              <div className="p-3 bg-white/90 dark:bg-[#112124]/85 border border-[#DBE6E1] dark:border-[#28484D] rounded-xl">
+                <span className="text-[10px] text-[#506864] dark:text-[#9CB7B1] block mb-1">3. Готовность</span>
                 <div className="text-lg sm:text-xl font-black text-purple-400">
                   {scalingScore}%
                 </div>
-                <div className="text-[10px] text-slate-400 mt-0.5">
+                <div className="text-[10px] text-[#506864] dark:text-[#9CB7B1] mt-0.5">
                   5 стратегич. gates
                 </div>
               </div>
             </div>
 
             {/* Team Roles Load Today */}
-            <div className="p-3 bg-slate-900/50 border border-slate-700/60 rounded-xl space-y-2">
-              <div className="text-xs font-bold text-slate-300 flex items-center justify-between">
+            <div className="p-3 bg-white/90 dark:bg-[#112124]/70 border border-[#DBE6E1] dark:border-[#28484D]/70 rounded-xl space-y-2">
+              <div className="text-xs font-bold text-[#3B5553] dark:text-[#CBD9D5] flex items-center justify-between">
                 <span>Баланс нагрузки на сегодня:</span>
-                <span className="text-[10px] text-slate-400">Лимит: Founder 90м · Ops 35м</span>
+                <span className="text-[10px] text-[#506864] dark:text-[#9CB7B1]">Лимит: Founder 90м · Ops 35м</span>
               </div>
               <div className="flex items-center justify-between text-xs">
                 <span className="text-blue-300 flex items-center gap-1">
                   <span>● Основатель:</span>
-                  <span className="font-semibold text-white">{founderMinutesToday} мин</span>
+                  <span className="font-semibold text-[#122F33] dark:text-white">{founderMinutesToday} мин</span>
                 </span>
-                <span className={`text-[11px] ${founderMinutesToday > 90 ? 'text-rose-400 font-bold' : 'text-slate-400'}`}>
+                <span className={`text-[11px] ${founderMinutesToday > 90 ? 'text-rose-400 font-bold' : 'text-[#506864] dark:text-[#9CB7B1]'}`}>
                   {founderMinutesToday > 90 ? 'Перегруз!' : 'В норме'}
                 </span>
               </div>
               <div className="flex items-center justify-between text-xs">
                 <span className="text-purple-300 flex items-center gap-1">
                   <span>● Супруга (Ops):</span>
-                  <span className="font-semibold text-white">{opsMinutesToday} мин</span>
+                  <span className="font-semibold text-[#122F33] dark:text-white">{opsMinutesToday} мин</span>
                 </span>
-                <span className={`text-[11px] ${opsMinutesToday > 35 ? 'text-rose-400 font-bold' : 'text-slate-400'}`}>
+                <span className={`text-[11px] ${opsMinutesToday > 35 ? 'text-rose-400 font-bold' : 'text-[#506864] dark:text-[#9CB7B1]'}`}>
                   {opsMinutesToday > 35 ? 'Перегруз!' : 'В норме'}
                 </span>
               </div>
@@ -426,10 +426,10 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base sm:text-lg font-bold text-white">
+            <h2 className="text-base sm:text-lg font-bold text-[#122F33] dark:text-white">
               12 стратегических направлений развития
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#506864] dark:text-[#9CB7B1]">
               Нажмите на круг направления, чтобы открыть его задачи и этапы
             </p>
           </div>
@@ -455,8 +455,8 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
                 onClick={() => setSelectedProjectId(isSelected ? null : project.id)}
                 className={`p-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-between group ${
                   isSelected
-                    ? 'bg-slate-800 border-blue-500 shadow-lg shadow-blue-500/20'
-                    : 'bg-[#111a2b] border-slate-700/80 hover:border-slate-600 hover:bg-[#152238]'
+                    ? 'bg-[#F0F5F1] dark:bg-[#162B2E] border-blue-500 shadow-lg shadow-blue-500/20'
+                    : 'bg-[#111a2b] border-[#DBE6E1] dark:border-[#28484D] hover:border-slate-600 hover:bg-[#152238]'
                 }`}
               >
                 {/* Medium Ring (86px) */}
@@ -467,17 +467,17 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
                   }}
                 >
                   <div className="absolute inset-2 rounded-full bg-[#111a2c] flex flex-col items-center justify-center">
-                    <span className="text-base font-black text-white">
+                    <span className="text-base font-black text-[#122F33] dark:text-white">
                       {stats.pct}%
                     </span>
-                    <span className="text-[9px] text-slate-400">
+                    <span className="text-[9px] text-[#506864] dark:text-[#9CB7B1]">
                       {stats.pDoneSteps}/{stats.pSteps}
                     </span>
                   </div>
                 </div>
 
                 <div className="mt-2 w-full">
-                  <div className="text-xs font-bold text-white line-clamp-1 group-hover:text-blue-300">
+                  <div className="text-xs font-bold text-[#122F33] dark:text-white line-clamp-1 group-hover:text-blue-300">
                     {project.shortName}
                   </div>
                   <div className="mt-1">
@@ -494,7 +494,7 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
 
       {/* Filtered Project Tasks if a Project Ring is selected */}
       {selectedProjectId && (
-        <div className="p-4 sm:p-5 bg-slate-900/90 border border-blue-500/50 rounded-2xl space-y-3">
+        <div className="p-4 sm:p-5 bg-white/90 dark:bg-[#112124]/90 border border-blue-500/50 rounded-2xl space-y-3">
           {(() => {
             const activeProj = STRATEGIC_PROJECTS.find(p => p.id === selectedProjectId);
             if (!activeProj) return null;
@@ -504,11 +504,11 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
               <>
                 <div className="flex items-center justify-between">
                   <div>
-                    <h3 className="text-base font-bold text-white flex items-center gap-2">
+                    <h3 className="text-base font-bold text-[#122F33] dark:text-white flex items-center gap-2">
                       {renderProjectIcon(activeProj.icon)}
                       <span>{activeProj.name}</span>
                     </h3>
-                    <p className="text-xs text-slate-300 mt-0.5">
+                    <p className="text-xs text-[#3B5553] dark:text-[#CBD9D5] mt-0.5">
                       {activeProj.description}
                     </p>
                   </div>
@@ -526,10 +526,10 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
                     <div
                       key={task.id}
                       onClick={() => onOpenTaskModal(task)}
-                      className="p-3 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl flex items-center justify-between gap-3 cursor-pointer transition-all"
+                      className="p-3 bg-[#F0F5F1] dark:bg-[#162B2E]/85 hover:bg-slate-800 border border-[#DBE6E1] dark:border-[#28484D] rounded-xl flex items-center justify-between gap-3 cursor-pointer transition-all"
                     >
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 text-[11px] text-slate-400 mb-1">
+                        <div className="flex items-center gap-2 text-[11px] text-[#506864] dark:text-[#9CB7B1] mb-1">
                           <span className={task.ownerRole === 'founder' ? 'text-blue-400 font-bold' : 'text-purple-400 font-bold'}>
                             {task.ownerRole === 'founder' ? 'Основатель' : 'Супруга'}
                           </span>
@@ -538,7 +538,7 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
                           <span>•</span>
                           <span>{task.estimateMinutes} мин</span>
                         </div>
-                        <h4 className="text-xs sm:text-sm font-semibold text-white truncate">
+                        <h4 className="text-xs sm:text-sm font-semibold text-[#122F33] dark:text-white truncate">
                           {task.title}
                         </h4>
                       </div>
@@ -547,7 +547,7 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
                           e.stopPropagation();
                           onOpenTaskModal(task);
                         }}
-                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-slate-200"
+                        className="px-3 py-1 rounded-lg text-xs font-semibold bg-slate-700 hover:bg-slate-600 text-[#122F33] dark:text-[#E2F0EC]"
                       >
                         Инструкция
                       </button>
@@ -563,9 +563,9 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
       {/* Today Priority Section & Waiting External Section */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Today Priorities */}
-        <div className="p-4 sm:p-5 bg-slate-900/60 border border-slate-700/80 rounded-2xl space-y-3">
+        <div className="p-4 sm:p-5 bg-white/90 dark:bg-[#112124]/75 border border-[#DBE6E1] dark:border-[#28484D] rounded-2xl space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-[#122F33] dark:text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-blue-400" />
               <span>Главные действия на сегодня ({formatRussianDate(currentDateStr)})</span>
             </h3>
@@ -583,17 +583,17 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
                 <div
                   key={task.id}
                   onClick={() => onOpenTaskModal(task)}
-                  className="p-3 bg-slate-800/80 hover:bg-slate-800 border border-slate-700 rounded-xl cursor-pointer transition-all flex items-center justify-between gap-2"
+                  className="p-3 bg-[#F0F5F1] dark:bg-[#162B2E]/85 hover:bg-slate-800 border border-[#DBE6E1] dark:border-[#28484D] rounded-xl cursor-pointer transition-all flex items-center justify-between gap-2"
                 >
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 text-[10px] text-slate-400 mb-0.5">
+                    <div className="flex items-center gap-2 text-[10px] text-[#506864] dark:text-[#9CB7B1] mb-0.5">
                       <span className={task.ownerRole === 'founder' ? 'text-blue-400 font-bold' : 'text-purple-400 font-bold'}>
                         {task.ownerRole === 'founder' ? 'Основатель' : 'Супруга'}
                       </span>
                       <span>·</span>
                       <span>{task.estimateMinutes} мин</span>
                     </div>
-                    <div className="text-xs font-semibold text-white truncate">
+                    <div className="text-xs font-semibold text-[#122F33] dark:text-white truncate">
                       {task.title}
                     </div>
                   </div>
@@ -604,20 +604,20 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
               ))}
             </div>
           ) : (
-            <div className="p-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+            <div className="p-4 text-center text-xs text-[#506864] dark:text-[#9CB7B1] bg-[#F0F5F1]/80 dark:bg-[#162B2E]/50 rounded-xl">
               ✓ Все приоритетные задачи на сегодня выполнены или запланирован день отдыха.
             </div>
           )}
         </div>
 
         {/* Waiting on External Organizations */}
-        <div className="p-4 sm:p-5 bg-slate-900/60 border border-slate-700/80 rounded-2xl space-y-3">
+        <div className="p-4 sm:p-5 bg-white/90 dark:bg-[#112124]/75 border border-[#DBE6E1] dark:border-[#28484D] rounded-2xl space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-[#122F33] dark:text-white flex items-center gap-2">
               <Clock className="w-4 h-4 text-amber-400" />
               <span>Ожидают ответа организаций ({waitingTasks.length})</span>
             </h3>
-            <span className="text-[11px] text-slate-400">Внешняя зависимость</span>
+            <span className="text-[11px] text-[#506864] dark:text-[#9CB7B1]">Внешняя зависимость</span>
           </div>
 
           {waitingTasks.length > 0 ? (
@@ -632,7 +632,7 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
                     <div className="text-xs font-semibold text-amber-200 truncate">
                       {task.title}
                     </div>
-                    <div className="text-[10px] text-slate-400 mt-0.5">
+                    <div className="text-[10px] text-[#506864] dark:text-[#9CB7B1] mt-0.5">
                       {task.notes || 'Ожидается согласование письма / звонка'}
                     </div>
                   </div>
@@ -643,7 +643,7 @@ export const GlobalDashboardView: React.FC<GlobalDashboardViewProps> = ({
               ))}
             </div>
           ) : (
-            <div className="p-4 text-center text-xs text-slate-400 bg-slate-800/40 rounded-xl">
+            <div className="p-4 text-center text-xs text-[#506864] dark:text-[#9CB7B1] bg-[#F0F5F1]/80 dark:bg-[#162B2E]/50 rounded-xl">
               Нет зависших внешних согласований. Все текущие задачи зависят только от вашей команды.
             </div>
           )}

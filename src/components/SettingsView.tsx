@@ -83,15 +83,15 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
     <div className="space-y-5 pb-20">
       
       {/* Header */}
-      <div className="rounded-2xl bg-gradient-to-br from-[#111a2b] via-[#142138] to-[#0c1322] border border-slate-700/80 p-4 sm:p-5 shadow-xl">
+      <div className="rounded-2xl bg-gradient-to-br from-[#111a2b] via-[#142138] to-[#0c1322] border border-[#DBE6E1] dark:border-[#28484D] p-4 sm:p-5 shadow-xl">
         <div className="flex items-center gap-2 text-xs font-semibold text-blue-400">
           <Settings className="w-3.5 h-3.5" />
           <span>Параметры системы, резервные копии и безопасность РК</span>
         </div>
-        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#122F33] dark:text-white mt-1">
           Настройки, бэкапы и локализация данных
         </h1>
-        <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+        <p className="text-xs sm:text-sm text-[#3B5553] dark:text-[#CBD9D5] mt-0.5">
           Управление резервными копиями JSON, временными границами и комплаенс со ст. 12 Закона РК о ПДн.
         </p>
       </div>
@@ -104,19 +104,19 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       )}
 
       {/* SECTION 1: KAZAKHSTAN DATA RESIDENCY */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-3">
+      <div className="rounded-2xl bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#203A3E] p-4 sm:p-5 space-y-3">
         <div className="flex items-center gap-2 text-emerald-400">
           <Shield className="w-5 h-5 shrink-0" />
-          <h2 className="text-base font-bold text-white">
+          <h2 className="text-base font-bold text-[#122F33] dark:text-white">
             Безопасный локальный режим & Синхронизация между устройствами
           </h2>
         </div>
-        <div className="text-xs sm:text-sm text-slate-300 leading-relaxed space-y-2">
+        <div className="text-xs sm:text-sm text-[#3B5553] dark:text-[#CBD9D5] leading-relaxed space-y-2">
           <p>
             <strong>Текущий статус приложения:</strong> Приложение работает в <em>изолированном локальном режиме (Local Sandbox Mode)</em> на вашем текущем устройстве. Все изменения, чек-листы, сделки и расходы мгновенно сохраняются в локальном хранилище браузера и не потеряются при перезагрузке.
           </p>
-          <div className="p-3.5 rounded-xl bg-slate-800/60 border border-slate-700/80 text-xs text-slate-300 space-y-1.5">
-            <span className="font-semibold text-white flex items-center gap-1.5">
+          <div className="p-3.5 rounded-xl bg-[#F0F5F1] dark:bg-[#162B2E]/70 border border-[#DBE6E1] dark:border-[#28484D] text-xs text-[#3B5553] dark:text-[#CBD9D5] space-y-1.5">
+            <span className="font-semibold text-[#122F33] dark:text-white flex items-center gap-1.5">
               <Lock className="w-4 h-4 text-blue-400" />
               Почему нет синхронизации между двумя разными телефонами в тестовой версии:
             </span>
@@ -131,12 +131,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* SECTION 2: BACKUP & RESTORE */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-4">
-        <h3 className="text-sm font-bold text-white flex items-center gap-2">
+      <div className="rounded-2xl bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#203A3E] p-4 sm:p-5 space-y-4">
+        <h3 className="text-sm font-bold text-[#122F33] dark:text-white flex items-center gap-2">
           <Download className="w-4 h-4 text-blue-400" />
           Резервное копирование и экспорт (Backup JSON)
         </h3>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[#506864] dark:text-[#9CB7B1]">
           Выгружайте резервную копию всех 237 задач, чек-листов, заметок и CRM сделок в файл JSON, чтобы гарантировать сохранность данных.
         </p>
 
@@ -151,7 +151,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
           <button
             onClick={() => setShowImportModal(true)}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl text-xs font-bold bg-[#F0F5F1] dark:bg-[#162B2E] hover:bg-slate-700 text-[#122F33] dark:text-[#E2F0EC] border border-[#DBE6E1] dark:border-[#28484D] flex items-center gap-1.5"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Восстановить из файла</span>
@@ -159,7 +159,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
           <button
             onClick={handleRestorePreV3}
-            className="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/30 flex items-center gap-1.5"
+            className="px-4 py-2 rounded-xl text-xs font-bold bg-[#F0F5F1] dark:bg-[#162B2E] hover:bg-slate-700 text-amber-300 border border-amber-500/30 flex items-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Откатить до версии v2.2 (Undo)</span>
@@ -167,18 +167,18 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
         </div>
 
         {showImportModal && (
-          <div className="p-4 bg-slate-800/80 border border-slate-700 rounded-xl space-y-3">
-            <h4 className="font-bold text-white text-xs">Вставьте содержимое JSON резервной копии:</h4>
+          <div className="p-4 bg-[#F0F5F1] dark:bg-[#162B2E]/85 border border-[#DBE6E1] dark:border-[#28484D] rounded-xl space-y-3">
+            <h4 className="font-bold text-[#122F33] dark:text-white text-xs">Вставьте содержимое JSON резервной копии:</h4>
             <textarea
               value={importJsonText}
               onChange={e => setImportJsonText(e.target.value)}
               placeholder='{"version": "3.0.0", "tasks": [...]}'
-              className="w-full h-32 p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white font-mono"
+              className="w-full h-32 p-2.5 bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#28484D] rounded-lg text-xs text-[#122F33] dark:text-white font-mono"
             />
             <div className="flex justify-end gap-2">
               <button
                 onClick={() => setShowImportModal(false)}
-                className="px-3 py-1.5 text-xs text-slate-400 hover:text-white"
+                className="px-3 py-1.5 text-xs text-[#506864] dark:text-[#9CB7B1] hover:text-white"
               >
                 Отмена
               </button>
@@ -194,39 +194,39 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
       </div>
 
       {/* SECTION 3: CAMPAIGN DATES & SIMULATION */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-4">
-        <h3 className="text-sm font-bold text-white flex items-center gap-2">
+      <div className="rounded-2xl bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#203A3E] p-4 sm:p-5 space-y-4">
+        <h3 className="text-sm font-bold text-[#122F33] dark:text-white flex items-center gap-2">
           <Calendar className="w-4 h-4 text-purple-400" />
           Границы 90-дневного плана и симуляция даты
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
           <div>
-            <label className="text-slate-300 block mb-1 font-semibold">Дата старта (День 1):</label>
+            <label className="text-[#3B5553] dark:text-[#CBD9D5] block mb-1 font-semibold">Дата старта (День 1):</label>
             <input
               type="date"
               value={startDate}
               onChange={e => setStartDate(e.target.value)}
-              className="w-full p-2 bg-slate-800 border border-slate-700 rounded-lg text-white"
+              className="w-full p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-lg text-[#122F33] dark:text-white"
             />
           </div>
           <div>
-            <label className="text-slate-300 block mb-1 font-semibold">Дата финала (День 90):</label>
+            <label className="text-[#3B5553] dark:text-[#CBD9D5] block mb-1 font-semibold">Дата финала (День 90):</label>
             <input
               type="date"
               value={endDate}
               onChange={e => setEndDate(e.target.value)}
-              className="w-full p-2 bg-slate-800 border border-slate-700 rounded-lg text-white"
+              className="w-full p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-lg text-[#122F33] dark:text-white"
             />
           </div>
           <div>
-            <label className="text-slate-300 block mb-1 font-semibold">Ручная дата (Тест):</label>
+            <label className="text-[#3B5553] dark:text-[#CBD9D5] block mb-1 font-semibold">Ручная дата (Тест):</label>
             <input
               type="date"
               value={simulatedDate}
               onChange={e => setSimulatedDate(e.target.value)}
               placeholder="Пусто = реальная дата"
-              className="w-full p-2 bg-slate-800 border border-slate-700 rounded-lg text-white"
+              className="w-full p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-lg text-[#122F33] dark:text-white"
             />
             <span className="text-[10px] text-slate-500 mt-1 block">Оставьте пустым для реальной даты Asia/Atyrau</span>
           </div>
@@ -234,21 +234,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">
           <div>
-            <label className="text-slate-300 block mb-1 font-semibold">Лимит времени Founder (мин/день):</label>
+            <label className="text-[#3B5553] dark:text-[#CBD9D5] block mb-1 font-semibold">Лимит времени Founder (мин/день):</label>
             <input
               type="number"
               value={founderLimit}
               onChange={e => setFounderLimit(Number(e.target.value))}
-              className="w-full p-2 bg-slate-800 border border-slate-700 rounded-lg text-white"
+              className="w-full p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-lg text-[#122F33] dark:text-white"
             />
           </div>
           <div>
-            <label className="text-slate-300 block mb-1 font-semibold">Лимит времени Супруга (мин/день):</label>
+            <label className="text-[#3B5553] dark:text-[#CBD9D5] block mb-1 font-semibold">Лимит времени Супруга (мин/день):</label>
             <input
               type="number"
               value={opsLimit}
               onChange={e => setOpsLimit(Number(e.target.value))}
-              className="w-full p-2 bg-slate-800 border border-slate-700 rounded-lg text-white"
+              className="w-full p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-lg text-[#122F33] dark:text-white"
             />
           </div>
         </div>

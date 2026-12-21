@@ -194,7 +194,7 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({ data, onRe
                       <span className="font-semibold text-slate-900 dark:text-white">{l.sourceName}</span>
                       <span className="text-slate-500"> — {l.message}</span>
                     </div>
-                    <span className="text-slate-400 shrink-0">{l.checkedAt.slice(0, 16).replace('T', ' ')}</span>
+                    <span className="text-[#506864] dark:text-[#9CB7B1] shrink-0">{l.checkedAt.slice(0, 16).replace('T', ' ')}</span>
                   </div>
                 ))}
               </div>

@@ -513,7 +513,7 @@ export const ExecutiveHqView: React.FC<ExecutiveHqViewProps> = ({
             <div>
               <button
                 type="button"
-                onClick={() => onNavigate('marketing')}
+                onClick={() => onNavigate('promotion-machine')}
                 className="inline-flex items-center justify-center min-h-[46px] px-5 rounded-[14px] bg-[#007459] hover:bg-[#005E48] text-white text-[14px] font-bold transition active:scale-[0.98] whitespace-nowrap"
               >
                 Выбрать канал

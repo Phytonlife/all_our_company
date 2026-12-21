@@ -37,30 +37,30 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
     <div className="space-y-5 pb-16">
       
       {/* Header */}
-      <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/40 border border-slate-800 p-4 sm:p-5 shadow-sm">
+      <div className="rounded-2xl bg-gradient-to-br from-[#EFF8F5] dark:from-[#112124] via-white dark:via-[#112124] to-[#E2EEFF]/60 dark:to-[#152D46]/60 border border-[#DBE6E1] dark:border-[#203A3E] p-4 sm:p-5 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-medium text-indigo-400">
               <Users2 className="w-3.5 h-3.5" />
               <span>Партнёрская экосистема и полевые продажи</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#122F33] dark:text-white mt-1">
               Реферальные партнёры и торговые представители
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#506864] dark:text-[#9CB7B1] mt-0.5">
               10 категорий партнеров, расчет рентабельности комиссий и контроль полевых визитов в Атырау.
             </p>
           </div>
         </div>
 
         {/* Tab switch */}
-        <div className="flex items-center gap-2 mt-4 pt-3 border-t border-slate-800">
+        <div className="flex items-center gap-2 mt-4 pt-3 border-t border-[#DBE6E1] dark:border-[#203A3E]">
           <button
             onClick={() => setActiveTab('partners')}
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
               activeTab === 'partners'
                 ? 'bg-indigo-600 text-white shadow-sm'
-                : 'bg-slate-800/80 text-slate-300 hover:text-white'
+                : 'bg-[#F0F5F1] dark:bg-[#162B2E]/85 text-[#3B5553] dark:text-[#CBD9D5] hover:text-white'
             }`}
           >
             Партнёры-рефералы ({partners.length})
@@ -70,7 +70,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition ${
               activeTab === 'agents'
                 ? 'bg-indigo-600 text-white shadow-sm'
-                : 'bg-slate-800/80 text-slate-300 hover:text-white'
+                : 'bg-[#F0F5F1] dark:bg-[#162B2E]/85 text-[#3B5553] dark:text-[#CBD9D5] hover:text-white'
             }`}
           >
             Торговые агенты ({agents.length})
@@ -80,7 +80,7 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 ${
               activeTab === 'calculator'
                 ? 'bg-indigo-600 text-white shadow-sm'
-                : 'bg-slate-800/80 text-slate-300 hover:text-white'
+                : 'bg-[#F0F5F1] dark:bg-[#162B2E]/85 text-[#3B5553] dark:text-[#CBD9D5] hover:text-white'
             }`}
           >
             <Calculator className="w-3.5 h-3.5" />
@@ -96,33 +96,33 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
             {partners.map(p => (
               <div 
                 key={p.id}
-                className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3"
+                className="p-4 rounded-2xl bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#203A3E] space-y-3"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-indigo-400">{p.category}</span>
-                  <span className="font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded text-[11px]">
+                  <span className="font-mono text-[#506864] dark:text-[#9CB7B1] bg-[#F0F5F1] dark:bg-[#162B2E] px-2 py-0.5 rounded text-[11px]">
                     {p.referralCode}
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">{p.name}</h3>
-                  <div className="text-xs text-slate-400 mt-0.5">
+                  <h3 className="text-sm font-bold text-[#122F33] dark:text-white">{p.name}</h3>
+                  <div className="text-xs text-[#506864] dark:text-[#9CB7B1] mt-0.5">
                     Контакт: {p.contactName} ({p.phone})
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-slate-800">
-                  <div className="p-2 rounded-lg bg-slate-800/50">
-                    <span className="text-slate-400">Привлечено сделок:</span>
-                    <div className="font-bold text-white font-mono mt-0.5">{p.referredDealsCount}</div>
+                <div className="grid grid-cols-2 gap-2 text-xs pt-2 border-t border-[#DBE6E1] dark:border-[#203A3E]">
+                  <div className="p-2 rounded-lg bg-[#F0F5F1] dark:bg-[#162B2E]/60">
+                    <span className="text-[#506864] dark:text-[#9CB7B1]">Привлечено сделок:</span>
+                    <div className="font-bold text-[#122F33] dark:text-white font-mono mt-0.5">{p.referredDealsCount}</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-800/50">
-                    <span className="text-slate-400">Оплаченных:</span>
+                  <div className="p-2 rounded-lg bg-[#F0F5F1] dark:bg-[#162B2E]/60">
+                    <span className="text-[#506864] dark:text-[#9CB7B1]">Оплаченных:</span>
                     <div className="font-bold text-emerald-400 font-mono mt-0.5">{p.paidDealsCount}</div>
                   </div>
                 </div>
 
-                <div className="p-2.5 rounded-xl bg-slate-800/30 text-xs text-slate-300">
+                <div className="p-2.5 rounded-xl bg-[#F0F5F1]/70 dark:bg-[#162B2E]/50 text-xs text-[#3B5553] dark:text-[#CBD9D5]">
                   <strong>Условия:</strong> {p.agreedCommissionFixedKZT ? `${p.agreedCommissionFixedKZT} ₸ за платящего клиента` : `${p.agreedCommissionPercent}% от абонплаты`}
                 </div>
               </div>
@@ -138,37 +138,37 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
             {agents.map(a => (
               <div 
                 key={a.id}
-                className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3"
+                className="p-4 rounded-2xl bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#203A3E] space-y-3"
               >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-purple-400">Полевой представитель</span>
-                  <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[11px]">
+                  <span className="px-2 py-0.5 rounded bg-[#F0F5F1] dark:bg-[#162B2E] text-[#3B5553] dark:text-[#CBD9D5] text-[11px]">
                     {a.status}
                   </span>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">{a.fullName}</h3>
-                  <div className="text-xs text-slate-400 mt-0.5">
+                  <h3 className="text-sm font-bold text-[#122F33] dark:text-white">{a.fullName}</h3>
+                  <div className="text-xs text-[#506864] dark:text-[#9CB7B1] mt-0.5">
                     Тел: {a.phone} • Район: {a.area}
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-slate-800">
-                  <div className="p-2 rounded-lg bg-slate-800/50 text-center">
-                    <span className="text-slate-400 text-[11px]">Визиты:</span>
-                    <div className="font-bold text-white font-mono mt-0.5">{a.fieldVisitsCount}</div>
+                <div className="grid grid-cols-3 gap-2 text-xs pt-2 border-t border-[#DBE6E1] dark:border-[#203A3E]">
+                  <div className="p-2 rounded-lg bg-[#F0F5F1] dark:bg-[#162B2E]/60 text-center">
+                    <span className="text-[#506864] dark:text-[#9CB7B1] text-[11px]">Визиты:</span>
+                    <div className="font-bold text-[#122F33] dark:text-white font-mono mt-0.5">{a.fieldVisitsCount}</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-800/50 text-center">
-                    <span className="text-slate-400 text-[11px]">Демо:</span>
+                  <div className="p-2 rounded-lg bg-[#F0F5F1] dark:bg-[#162B2E]/60 text-center">
+                    <span className="text-[#506864] dark:text-[#9CB7B1] text-[11px]">Демо:</span>
                     <div className="font-bold text-indigo-400 font-mono mt-0.5">{a.demosQualifiedCount}</div>
                   </div>
-                  <div className="p-2 rounded-lg bg-slate-800/50 text-center">
-                    <span className="text-slate-400 text-[11px]">Оплаты:</span>
+                  <div className="p-2 rounded-lg bg-[#F0F5F1] dark:bg-[#162B2E]/60 text-center">
+                    <span className="text-[#506864] dark:text-[#9CB7B1] text-[11px]">Оплаты:</span>
                     <div className="font-bold text-emerald-400 font-mono mt-0.5">{a.paidClientsCount}</div>
                   </div>
                 </div>
 
-                <p className="text-xs text-slate-400">{a.notes}</p>
+                <p className="text-xs text-[#506864] dark:text-[#9CB7B1]">{a.notes}</p>
               </div>
             ))}
           </div>
@@ -177,75 +177,75 @@ export const PartnersView: React.FC<PartnersViewProps> = ({
 
       {/* TAB 3: COMMISSION SAFETY CALCULATOR */}
       {activeTab === 'calculator' && (
-        <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-4">
+        <div className="rounded-2xl bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#203A3E] p-4 sm:p-5 space-y-4">
           <div>
-            <h2 className="text-base font-semibold text-white flex items-center gap-2">
+            <h2 className="text-base font-semibold text-[#122F33] dark:text-white flex items-center gap-2">
               <Calculator className="w-4 h-4 text-indigo-400" />
               Калькулятор безопасности партнерских выплат (Unit Economics Guard)
             </h2>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[#506864] dark:text-[#9CB7B1] mt-1">
               Проверка: можно ли платить партнеру или агенту премию без риска уйти в кассовый разрыв.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-800/40 p-4 rounded-xl border border-slate-800">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#F0F5F1]/80 dark:bg-[#162B2E]/50 p-4 rounded-xl border border-[#DBE6E1] dark:border-[#203A3E]">
             <div className="space-y-1">
-              <label className="text-xs text-slate-300 font-medium">Тариф клиента в месяц (KZT):</label>
+              <label className="text-xs text-[#3B5553] dark:text-[#CBD9D5] font-medium">Тариф клиента в месяц (KZT):</label>
               <input
                 type="number"
                 value={calcTariffKZT}
                 onChange={(e) => setCalcTariffKZT(Number(e.target.value))}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs sm:text-sm"
+                className="w-full bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl px-3 py-2 text-[#122F33] dark:text-white font-mono text-xs sm:text-sm"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs text-slate-300 font-medium">Предлагаемая комиссия партнеру (KZT):</label>
+              <label className="text-xs text-[#3B5553] dark:text-[#CBD9D5] font-medium">Предлагаемая комиссия партнеру (KZT):</label>
               <input
                 type="number"
                 value={calcCommissionKZT}
                 onChange={(e) => setCalcCommissionKZT(Number(e.target.value))}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs sm:text-sm"
+                className="w-full bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl px-3 py-2 text-[#122F33] dark:text-white font-mono text-xs sm:text-sm"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs text-slate-300 font-medium">Ожидаемый средний срок жизни (LTV, мес):</label>
+              <label className="text-xs text-[#3B5553] dark:text-[#CBD9D5] font-medium">Ожидаемый средний срок жизни (LTV, мес):</label>
               <input
                 type="number"
                 value={calcMonthsLifetime}
                 onChange={(e) => setCalcMonthsLifetime(Number(e.target.value))}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs sm:text-sm"
+                className="w-full bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl px-3 py-2 text-[#122F33] dark:text-white font-mono text-xs sm:text-sm"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-xs text-slate-300 font-medium">Себестоимость хостинга / LLM на клиента/мес (KZT):</label>
+              <label className="text-xs text-[#3B5553] dark:text-[#CBD9D5] font-medium">Себестоимость хостинга / LLM на клиента/мес (KZT):</label>
               <input
                 type="number"
                 value={calcMonthlyCostKZT}
                 onChange={(e) => setCalcMonthlyCostKZT(Number(e.target.value))}
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono text-xs sm:text-sm"
+                className="w-full bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl px-3 py-2 text-[#122F33] dark:text-white font-mono text-xs sm:text-sm"
               />
             </div>
           </div>
 
           {/* Results Analysis */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700">
-              <span className="text-xs text-slate-400">Валовая выручка:</span>
-              <div className="text-lg font-bold text-white font-mono mt-0.5">
+            <div className="p-3.5 rounded-xl bg-[#F0F5F1] dark:bg-[#162B2E]/60 border border-[#DBE6E1] dark:border-[#28484D]">
+              <span className="text-xs text-[#506864] dark:text-[#9CB7B1]">Валовая выручка:</span>
+              <div className="text-lg font-bold text-[#122F33] dark:text-white font-mono mt-0.5">
                 {grossRevenue.toLocaleString('ru-RU')} ₸
               </div>
             </div>
-            <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-700">
-              <span className="text-xs text-slate-400">Суммарные расходы (себест + комиссия):</span>
-              <div className="text-lg font-bold text-slate-300 font-mono mt-0.5">
+            <div className="p-3.5 rounded-xl bg-[#F0F5F1] dark:bg-[#162B2E]/60 border border-[#DBE6E1] dark:border-[#28484D]">
+              <span className="text-xs text-[#506864] dark:text-[#9CB7B1]">Суммарные расходы (себест + комиссия):</span>
+              <div className="text-lg font-bold text-[#3B5553] dark:text-[#CBD9D5] font-mono mt-0.5">
                 {totalCost.toLocaleString('ru-RU')} ₸
               </div>
             </div>
-            <div className={`p-3.5 rounded-xl border ${isSafeCommission ? 'bg-emerald-950/30 border-emerald-500/40' : 'bg-rose-950/30 border-rose-500/40'}`}>
-              <span className="text-xs text-slate-400">Ожидаемая чистая прибыль:</span>
+            <div className={`p-3.5 rounded-xl border ${isSafeCommission ? 'bg-[#DBF5E9]/80 dark:bg-[#123B32]/50 border-emerald-500/40' : 'bg-rose-950/30 border-rose-500/40'}`}>
+              <span className="text-xs text-[#506864] dark:text-[#9CB7B1]">Ожидаемая чистая прибыль:</span>
               <div className={`text-lg font-bold font-mono mt-0.5 ${isSafeCommission ? 'text-emerald-400' : 'text-rose-400'}`}>
                 {netProfit.toLocaleString('ru-RU')} ₸
               </div>

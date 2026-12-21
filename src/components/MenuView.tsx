@@ -97,7 +97,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
       title: 'Настройки и Безопасность',
       desc: 'PWA установка на iPhone/Android, резервные копии JSON, архитектура РК',
       icon: Settings,
-      color: 'text-slate-400 bg-slate-800'
+      color: 'text-[#506864] dark:text-[#9CB7B1] bg-[#F0F5F1] dark:bg-[#162B2E]'
     }
   ];
 
@@ -105,11 +105,11 @@ export const MenuView: React.FC<MenuViewProps> = ({
     <div className="space-y-4 pb-20">
       
       {/* Header */}
-      <div className="rounded-2xl bg-gradient-to-br from-[#111a2b] via-[#142138] to-[#0c1322] border border-slate-700/80 p-4 sm:p-5 shadow-xl">
-        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
+      <div className="rounded-2xl bg-gradient-to-br from-[#111a2b] via-[#142138] to-[#0c1322] border border-[#DBE6E1] dark:border-[#28484D] p-4 sm:p-5 shadow-xl">
+        <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#122F33] dark:text-white">
           Все разделы штаба Growth OS
         </h1>
-        <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+        <p className="text-xs sm:text-sm text-[#3B5553] dark:text-[#CBD9D5] mt-0.5">
           Единый доступ ко всем модулям операционного управления компанией.
         </p>
       </div>
@@ -125,8 +125,8 @@ export const MenuView: React.FC<MenuViewProps> = ({
               onClick={() => onNavigate(item.id)}
               className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-start gap-3.5 group min-h-[44px] ${
                 isActive
-                  ? 'bg-slate-800 border-blue-500 shadow-md'
-                  : 'bg-slate-900/80 border-slate-800 hover:border-slate-700 hover:bg-slate-800/60'
+                  ? 'bg-[#F0F5F1] dark:bg-[#162B2E] border-blue-500 shadow-md'
+                  : 'bg-white/90 dark:bg-[#112124]/85 border-[#DBE6E1] dark:border-[#203A3E] hover:border-slate-700 hover:bg-slate-800/60'
               }`}
             >
               <div className={`p-2.5 rounded-xl ${item.color} group-hover:scale-105 transition-transform shrink-0`}>
@@ -135,12 +135,12 @@ export const MenuView: React.FC<MenuViewProps> = ({
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors">
+                  <h3 className="text-sm font-bold text-[#122F33] dark:text-white group-hover:text-blue-300 transition-colors">
                     {item.title}
                   </h3>
                   <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-slate-300 group-hover:translate-x-0.5 transition" />
                 </div>
-                <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#506864] dark:text-[#9CB7B1] mt-1 line-clamp-2 leading-relaxed">
                   {item.desc}
                 </p>
               </div>

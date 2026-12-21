@@ -25,6 +25,7 @@ import {
   Bell,
   Presentation,
   Network,
+  TrendingUp,
 } from 'lucide-react';
 
 import { StorageService, AppSettings } from './services/storage';
@@ -85,6 +86,14 @@ import { InteractiveClientDemoModal } from './components/InteractiveClientDemoMo
 import { OnboardingTourModal } from './components/OnboardingTourModal';
 import { CompanyMapView } from './components/CompanyMapView';
 
+// Growth OS 6.0 Modules
+import type { Growth6State } from './types/growth6';
+import { Growth6Store } from './services/growth6Store';
+import { PromotionMachineView } from './components/PromotionMachineView';
+import { OrgAndPartnersHubView } from './components/OrgAndPartnersHubView';
+import { PracticumClubView } from './components/PracticumClubView';
+import { GrowthControlCenterView } from './components/GrowthControlCenterView';
+
 import { getAtyrauDateString, CAMPAIGN_START_DATE, CAMPAIGN_END_DATE } from './utils/dateUtils';
 
 type NavGroup = {
@@ -94,41 +103,45 @@ type NavGroup = {
 
 const SIDEBAR_GROUPS: NavGroup[] = [
   {
-    label: 'Главное',
+    label: 'Главная',
     items: [
       { id: 'hq', label: 'Кабинет руководителя', icon: Compass },
       { id: 'today', label: 'Мой день', icon: CalendarCheck2 },
-      { id: 'delegation', label: 'Команда и поручения', icon: ClipboardList },
       { id: 'company-map', label: 'Как работает компания', icon: Network },
-    ],
-  },
-  {
-    label: 'Продажи и клиенты',
-    items: [
-      { id: 'sales-field', label: 'Маршруты и точки', icon: MapPin },
-      { id: 'client-demo', label: 'Показать клиенту', icon: Presentation },
-      { id: 'crm', label: 'CRM и сделки', icon: Users },
-    ],
-  },
-  {
-    label: 'Партнёры и обучение',
-    items: [
-      { id: 'partners-academy', label: 'Академия и заявки', icon: GraduationCap },
-      { id: 'partners', label: 'Реестр партнёров', icon: Users },
-    ],
-  },
-  {
-    label: 'Продукт и внедрение',
-    items: [
-      { id: 'onboarding', label: 'Запуски и готовность', icon: Layers },
-      { id: 'product_eng', label: 'Разработка продукта', icon: Cpu },
     ],
   },
   {
     label: 'Продвижение',
     items: [
-      { id: 'marketing', label: 'Реклама и контент', icon: Megaphone },
+      { id: 'promotion-machine', label: 'Машина продвижения (30)', icon: Megaphone },
+      { id: 'practicum-club', label: 'Практикум, клуб и сети', icon: Presentation },
+      { id: 'marketing', label: 'Реклама и автоматизация', icon: Sparkles },
       { id: 'events', label: 'Мероприятия', icon: CalendarCheck2 },
+    ],
+  },
+  {
+    label: 'Продажи',
+    items: [
+      { id: 'sales-field', label: 'Маршруты и точки', icon: MapPin },
+      { id: 'client-demo', label: 'Показать клиенту', icon: Presentation },
+      { id: 'crm', label: 'CRM и сделки', icon: Users },
+      { id: 'onboarding', label: 'Запуски и готовность', icon: Layers },
+    ],
+  },
+  {
+    label: 'Команда',
+    items: [
+      { id: 'org-partners', label: 'Оргструктура и SMM', icon: Users },
+      { id: 'delegation', label: 'Поручения команде', icon: ClipboardList },
+      { id: 'hiring', label: 'Найм и загрузка', icon: Briefcase },
+      { id: 'team-access', label: 'Доступ и данные', icon: Shield },
+    ],
+  },
+  {
+    label: 'Партнёры',
+    items: [
+      { id: 'partners-academy', label: 'Академия и заявки', icon: GraduationCap },
+      { id: 'partners', label: 'Реестр партнёров', icon: Users },
     ],
   },
   {
@@ -140,27 +153,22 @@ const SIDEBAR_GROUPS: NavGroup[] = [
     ],
   },
   {
-    label: 'Масштабирование и гранты',
+    label: 'Развитие',
     items: [
+      { id: 'growth-control', label: 'Как развивается 6AI', icon: TrendingUp },
       { id: 'scaling', label: 'Города и страны', icon: Globe },
       { id: 'opportunities', label: 'Гранты и субсидии', icon: Landmark },
-      { id: 'hiring', label: 'Найм и загрузка', icon: Briefcase },
+      { id: 'roadmap', label: 'План на 90 дней', icon: Layers },
+      { id: 'product_eng', label: 'Разработка продукта', icon: Cpu },
     ],
   },
   {
-    label: 'План и база знаний',
+    label: 'Ещё',
     items: [
-      { id: 'overview', label: 'Карта развития', icon: BarChart3 },
-      { id: 'roadmap', label: 'План на 90 дней', icon: Layers },
+      { id: 'overview', label: 'Обзор направлений', icon: BarChart3 },
       { id: 'company_ops', label: 'Юридические задачи', icon: Shield },
       { id: 'playbooks', label: 'База знаний', icon: BookOpen },
-    ],
-  },
-  {
-    label: 'Система и AI',
-    items: [
       { id: 'ai-assistant', label: 'AI-помощник', icon: Sparkles },
-      { id: 'team-access', label: 'Доступ и данные', icon: Shield },
       { id: 'settings', label: 'Настройки', icon: Settings },
     ],
   },
@@ -211,6 +219,7 @@ export default function App() {
   const [sandboxMode, setSandboxMode] = useState<boolean>(false);
   const [selectedTaskForModal, setSelectedTaskForModal] = useState<Task | null>(null);
   const [roadmapProjectIdFilter, setRoadmapProjectIdFilter] = useState<string | null>(null);
+  const [g6, setG6] = useState<Growth6State>(() => Growth6Store.load());
 
   const [tasks, setTasks] = useState<Task[]>([]);
   const [deals, setDeals] = useState<Deal[]>([]);
@@ -309,6 +318,44 @@ export default function App() {
     setUser(res.user);
     setServerData(res.data);
   }, []);
+
+  const handleUpdateG6 = useCallback((next: Growth6State) => {
+    setG6(next);
+    Growth6Store.save(next);
+  }, []);
+
+  const handleCreateDelegatedFromG6 = useCallback(
+    async (title: string, goal: string, direction: string, assigneeName: string) => {
+      const dueDate = new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10);
+      try {
+        await api.createDelegatedTask({
+          title,
+          goal,
+          expectedResult: 'Подтверждённый результат и отметка в системе',
+          direction,
+          assigneeName,
+          priority: 'P1',
+          dueDate,
+        });
+        await refreshServerState();
+      } catch {
+        // local mode continues safely with handoff record
+      }
+      const dedupKey = `${direction}:${title}:${assigneeName}`.toLowerCase();
+      setG6(prev =>
+        Growth6Store.pushHandoff(prev, {
+          dedupKey,
+          title,
+          fromPerson: user?.fullName || 'Основатель',
+          toPerson: assigneeName,
+          payloadSummary: goal,
+          dueDate,
+          expectedResult: 'Задача принята и выполнен следующий шаг',
+        })
+      );
+    },
+    [refreshServerState, user?.fullName]
+  );
 
   const handleAuthenticated = async (authUser: AuthUser) => {
     setUser(authUser);
@@ -725,6 +772,39 @@ export default function App() {
               legacyTasksCount={tasks.length}
               onNavigate={navigate}
               onOpenDemo={() => handleOpenClientDemo('massage')}
+            />
+          )}
+          {activeTab === 'promotion-machine' && (
+            <PromotionMachineView
+              g6={g6}
+              onUpdateG6={handleUpdateG6}
+              onCreateDelegatedTask={handleCreateDelegatedFromG6}
+              onNavigate={navigate}
+            />
+          )}
+          {activeTab === 'org-partners' && (
+            <OrgAndPartnersHubView
+              g6={g6}
+              onUpdateG6={handleUpdateG6}
+              onCreateDelegatedTask={handleCreateDelegatedFromG6}
+            />
+          )}
+          {activeTab === 'practicum-club' && (
+            <PracticumClubView
+              g6={g6}
+              onUpdateG6={handleUpdateG6}
+              onCreateDelegatedTask={handleCreateDelegatedFromG6}
+            />
+          )}
+          {activeTab === 'growth-control' && (
+            <GrowthControlCenterView
+              g6={g6}
+              data={serverData}
+              onUpdateG6={handleUpdateG6}
+              onCreateDelegatedTask={handleCreateDelegatedFromG6}
+              onNavigate={navigate}
+              founderDailyLimitMinutes={settings.founderDailyLimitMinutes}
+              operationsDailyLimitMinutes={settings.operationsDailyLimitMinutes}
             />
           )}
           {activeTab === 'delegation' && (

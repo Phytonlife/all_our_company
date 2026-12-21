@@ -53,10 +53,10 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-start justify-center p-4 pt-16" onClick={onClose}>
-      <div className="w-full max-w-xl rounded-3xl border border-slate-700 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
+    <div className="fixed inset-0 z-50 bg-[#F6F9F6]/70 dark:bg-[#091416]/70 backdrop-blur-sm flex items-start justify-center p-4 pt-16" onClick={onClose}>
+      <div className="w-full max-w-xl rounded-3xl border border-[#DBE6E1] dark:border-[#28484D] bg-white dark:bg-slate-900 shadow-2xl overflow-hidden" onClick={e => e.stopPropagation()}>
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-slate-800">
-          <Search className="w-4 h-4 text-slate-400" />
+          <Search className="w-4 h-4 text-[#506864] dark:text-[#9CB7B1]" />
           <input
             autoFocus
             value={query}
@@ -64,15 +64,15 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
             placeholder="Поиск по бизнесам, поручениям, грантам, функциям 6AI, городам..."
             className="flex-1 bg-transparent text-sm text-slate-900 dark:text-white focus:outline-none"
           />
-          <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-600">
+          <button type="button" onClick={onClose} className="text-[#506864] dark:text-[#9CB7B1] hover:text-slate-600">
             <X className="w-4 h-4" />
           </button>
         </div>
         <div className="max-h-96 overflow-y-auto p-2">
           {query.trim() === '' ? (
-            <div className="p-6 text-center text-xs text-slate-400">Начните вводить запрос (например: Атырау, WhatsApp, Astana Hub).</div>
+            <div className="p-6 text-center text-xs text-[#506864] dark:text-[#9CB7B1]">Начните вводить запрос (например: Атырау, WhatsApp, Astana Hub).</div>
           ) : results.length === 0 ? (
-            <div className="p-6 text-center text-xs text-slate-400">Ничего не найдено по запросу «{query}».</div>
+            <div className="p-6 text-center text-xs text-[#506864] dark:text-[#9CB7B1]">Ничего не найдено по запросу «{query}».</div>
           ) : (
             results.map((r, i) => (
               <button
@@ -86,7 +86,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({ open, onCl
                   <div className="text-sm font-medium text-slate-900 dark:text-white">{r.title}</div>
                   <div className="text-[11px] text-slate-500">{r.subtitle}</div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 shrink-0" />
+                <ArrowRight className="w-4 h-4 text-[#506864] dark:text-[#9CB7B1] shrink-0" />
               </button>
             ))
           )}

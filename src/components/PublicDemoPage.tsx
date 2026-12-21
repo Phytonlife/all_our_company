@@ -48,13 +48,13 @@ export const PublicDemoPage: React.FC<PublicDemoPageProps> = ({ niche, refCode, 
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 p-4 sm:p-6">
+    <div className="min-h-screen bg-[#F6F9F6] dark:bg-[#091416] text-[#122F33] dark:text-[#EDF6F3] p-4 sm:p-6">
       <div className="max-w-2xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-900"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#DBE6E1] dark:border-[#28484D] px-3 py-1.5 text-xs text-[#3B5553] dark:text-[#CBD9D5] hover:bg-slate-900"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Назад</span>
@@ -66,26 +66,26 @@ export const PublicDemoPage: React.FC<PublicDemoPageProps> = ({ niche, refCode, 
           )}
         </div>
 
-        <div className="rounded-3xl border border-slate-800 bg-slate-900/90 p-6 space-y-5">
+        <div className="rounded-3xl border border-[#DBE6E1] dark:border-[#203A3E] bg-white/90 dark:bg-[#112124]/90 p-6 space-y-5">
           <div className="flex items-center gap-2 text-emerald-400 text-xs font-semibold">
             <Sparkles className="w-4 h-4" />
             <span>Учебная демонстрация 6AI</span>
           </div>
-          <h1 className="text-2xl font-bold text-white">{scenario.niche}</h1>
-          <p className="text-sm text-slate-300 leading-relaxed">{scenario.problem}</p>
+          <h1 className="text-2xl font-bold text-[#122F33] dark:text-white">{scenario.niche}</h1>
+          <p className="text-sm text-[#3B5553] dark:text-[#CBD9D5] leading-relaxed">{scenario.problem}</p>
 
-          <div className="rounded-2xl bg-slate-950 border border-slate-800 p-4 space-y-2.5">
+          <div className="rounded-2xl bg-[#F6F9F6] dark:bg-[#091416] border border-[#DBE6E1] dark:border-[#203A3E] p-4 space-y-2.5">
             <div className="text-xs font-semibold text-emerald-300">Сценарий работы за 60 секунд</div>
-            <ol className="space-y-1.5 text-xs text-slate-300 list-decimal list-inside">
+            <ol className="space-y-1.5 text-xs text-[#3B5553] dark:text-[#CBD9D5] list-decimal list-inside">
               {scenario.demo60s.map((step, i) => (
                 <li key={i}>{step}</li>
               ))}
             </ol>
           </div>
 
-          <div className="rounded-2xl bg-slate-950 border border-slate-800 p-4 space-y-2">
+          <div className="rounded-2xl bg-[#F6F9F6] dark:bg-[#091416] border border-[#DBE6E1] dark:border-[#203A3E] p-4 space-y-2">
             <div className="text-xs font-semibold text-sky-300">Польза для бизнеса</div>
-            <ul className="space-y-1 text-xs text-slate-300">
+            <ul className="space-y-1 text-xs text-[#3B5553] dark:text-[#CBD9D5]">
               {scenario.benefits.map((b, i) => (
                 <li key={i}>• {b}</li>
               ))}
@@ -96,22 +96,22 @@ export const PublicDemoPage: React.FC<PublicDemoPageProps> = ({ niche, refCode, 
             href="https://bot.it-level.kz/s/6ai"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-xs font-medium text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-[#DBE6E1] dark:border-[#28484D] bg-[#F0F5F1] dark:bg-[#162B2E] hover:bg-slate-700 px-4 py-2.5 text-xs font-medium text-[#122F33] dark:text-white"
           >
             <span>Открыть пример интернет-витрины 6AI</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
 
-          <div className="border-t border-slate-800 pt-5 space-y-3">
-            <h2 className="text-base font-bold text-white">Запросить пилот или консультацию</h2>
+          <div className="border-t border-[#DBE6E1] dark:border-[#203A3E] pt-5 space-y-3">
+            <h2 className="text-base font-bold text-[#122F33] dark:text-white">Запросить пилот или консультацию</h2>
             {doneMsg && (
-              <div className="flex items-center gap-2 rounded-xl border border-emerald-700/50 bg-emerald-950/40 p-3 text-xs text-emerald-200">
+              <div className="flex items-center gap-2 rounded-xl border border-emerald-700/50 bg-[#DBF5E9] dark:bg-[#123B32]/60 p-3 text-xs text-emerald-200">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{doneMsg}</span>
               </div>
             )}
             {errMsg && (
-              <div className="rounded-xl border border-rose-700/50 bg-rose-950/40 p-3 text-xs text-rose-200">{errMsg}</div>
+              <div className="rounded-xl border border-rose-700/50 bg-[#FDECEC] dark:bg-[#3A191D]/60 p-3 text-xs text-rose-200">{errMsg}</div>
             )}
             <form onSubmit={handleLead} className="space-y-3">
               <input
@@ -119,16 +119,16 @@ export const PublicDemoPage: React.FC<PublicDemoPageProps> = ({ niche, refCode, 
                 value={businessName}
                 onChange={e => setBusinessName(e.target.value)}
                 placeholder="Название вашего бизнеса"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white"
+                className="w-full rounded-xl border border-[#DBE6E1] dark:border-[#28484D] bg-[#F6F9F6] dark:bg-[#091416] px-3.5 py-2.5 text-sm text-[#122F33] dark:text-white"
               />
               <input
                 required
                 value={contact}
                 onChange={e => setContact(e.target.value)}
                 placeholder="Телефон или WhatsApp для связи"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white"
+                className="w-full rounded-xl border border-[#DBE6E1] dark:border-[#28484D] bg-[#F6F9F6] dark:bg-[#091416] px-3.5 py-2.5 text-sm text-[#122F33] dark:text-white"
               />
-              <label className="flex items-start gap-2 text-xs text-slate-300 cursor-pointer">
+              <label className="flex items-start gap-2 text-xs text-[#3B5553] dark:text-[#CBD9D5] cursor-pointer">
                 <input type="checkbox" required checked={consent} onChange={e => setConsent(e.target.checked)} className="mt-0.5 accent-emerald-500" />
                 <span>Согласен(на) на обратный контакт по демонстрации 6AI (без спама).</span>
               </label>

@@ -16,7 +16,7 @@
       "trainingPassed": true,
       "trainingScore": 8,
       "passwordHash": "31d82dcbcc9cd05a9e6813aa16ace2ce:e6a4cf0b0a3f27c48bbc33ec9a7883e6111ed713ffedc172a03981ec8b3e6cb4eabdcb4f5ad5fc22bf5bd8ae58e98d647bc359d715c192326776e89b44c0f74f",
-      "lastLoginAt": "2026-12-21T13:55:35.775Z"
+      "lastLoginAt": "2026-12-21T16:19:57.384Z"
     },
     {
       "id": "usr-operations-local",
@@ -84,6 +84,16 @@
       "role": "founder",
       "createdAt": "2026-12-21T13:55:35.775Z",
       "expiresAt": "2026-12-28T13:55:35.775Z",
+      "userAgent": "curl/7.88.1"
+    },
+    {
+      "id": "ses-mxxhdkcp-45653878",
+      "tokenHash": "abde463cbdbd7d1de2882defc7740013214a612fc6ab1448a54101cca9a2ba41",
+      "userId": "usr-mxxa1l3j-a52a5f92",
+      "userName": "player14017",
+      "role": "founder",
+      "createdAt": "2026-12-21T16:19:57.384Z",
+      "expiresAt": "2026-12-28T16:19:57.384Z",
       "userAgent": "curl/7.88.1"
     }
   ],

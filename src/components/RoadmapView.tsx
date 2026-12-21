@@ -73,28 +73,28 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
     <div className="space-y-5 pb-20">
       
       {/* 90-Day Header Card */}
-      <div className="rounded-2xl bg-gradient-to-br from-[#111a2b] via-[#142138] to-[#0c1322] border border-slate-700/80 p-4 sm:p-5 shadow-xl">
+      <div className="rounded-2xl bg-gradient-to-br from-[#111a2b] via-[#142138] to-[#0c1322] border border-[#DBE6E1] dark:border-[#28484D] p-4 sm:p-5 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-blue-400">
               <Calendar className="w-3.5 h-3.5" />
               <span>90-дневный стратегический план • 28.10.2026 – 25.01.2027</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#122F33] dark:text-white mt-1">
               Проекты и дорожная карта (237 задач)
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#3B5553] dark:text-[#CBD9D5] mt-0.5">
               Все 237 задач обогащены подробными пошаговыми инструкциями, контактами и примерами.
             </p>
           </div>
 
           <div className="flex items-center gap-2 self-start sm:self-auto">
             {/* View Mode Toggle */}
-            <div className="flex items-center p-1 rounded-xl bg-slate-800/90 border border-slate-700">
+            <div className="flex items-center p-1 rounded-xl bg-[#F0F5F1] dark:bg-[#162B2E]/90 border border-[#DBE6E1] dark:border-[#28484D]">
               <button
                 onClick={() => setViewMode('list')}
                 className={`p-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${
-                  viewMode === 'list' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                  viewMode === 'list' ? 'bg-blue-600 text-white' : 'text-[#506864] dark:text-[#9CB7B1] hover:text-white'
                 }`}
               >
                 <LayoutList className="w-3.5 h-3.5" />
@@ -103,7 +103,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               <button
                 onClick={() => setViewMode('kanban')}
                 className={`p-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1 ${
-                  viewMode === 'kanban' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
+                  viewMode === 'kanban' ? 'bg-blue-600 text-white' : 'text-[#506864] dark:text-[#9CB7B1] hover:text-white'
                 }`}
               >
                 <Columns3 className="w-3.5 h-3.5" />
@@ -114,12 +114,12 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         </div>
 
         {/* Global Progress Strip */}
-        <div className="mt-4 pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div className="mt-4 pt-4 border-t border-[#DBE6E1] dark:border-[#203A3E] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
           <div className="flex items-center gap-3">
-            <span className="text-slate-400">Всего закрыто:</span>
-            <span className="font-bold text-white text-sm">{doneTasksCount} из {totalTasksCount} задач ({completionPercent}%)</span>
+            <span className="text-[#506864] dark:text-[#9CB7B1]">Всего закрыто:</span>
+            <span className="font-bold text-[#122F33] dark:text-white text-sm">{doneTasksCount} из {totalTasksCount} задач ({completionPercent}%)</span>
           </div>
-          <div className="w-full sm:w-64 bg-slate-800 h-2 rounded-full overflow-hidden">
+          <div className="w-full sm:w-64 bg-[#F0F5F1] dark:bg-[#162B2E] h-2 rounded-full overflow-hidden">
             <div 
               className="bg-blue-500 h-full rounded-full transition-all duration-300"
               style={{ width: `${completionPercent}%` }}
@@ -129,7 +129,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
       </div>
 
       {/* Filters Bar: Project, Week, Status, Search */}
-      <div className="p-3 sm:p-4 bg-slate-900/90 border border-slate-700/80 rounded-2xl space-y-3">
+      <div className="p-3 sm:p-4 bg-white/90 dark:bg-[#112124]/90 border border-[#DBE6E1] dark:border-[#28484D] rounded-2xl space-y-3">
         {/* Project Selector */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-thin">
           <button
@@ -137,7 +137,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
               selectedProjectId === 'all'
                 ? 'bg-blue-600 text-white'
-                : 'bg-slate-800 text-slate-400 hover:text-white'
+                : 'bg-[#F0F5F1] dark:bg-[#162B2E] text-[#506864] dark:text-[#9CB7B1] hover:text-white'
             }`}
           >
             Все направления (12)
@@ -149,7 +149,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
               className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-colors ${
                 selectedProjectId === p.id
                   ? 'bg-blue-600 text-white'
-                  : 'bg-slate-800 text-slate-400 hover:text-white'
+                  : 'bg-[#F0F5F1] dark:bg-[#162B2E] text-[#506864] dark:text-[#9CB7B1] hover:text-white'
               }`}
             >
               {p.shortName}
@@ -158,22 +158,22 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         </div>
 
         {/* Search & Week & Status */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#DBE6E1] dark:border-[#203A3E]">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#506864] dark:text-[#9CB7B1] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Поиск по задачам, шагам или проектам..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full text-xs bg-slate-800 border border-slate-700 rounded-xl pl-9 pr-3 py-2 text-white placeholder-slate-400 focus:outline-none focus:border-blue-500"
+              className="w-full text-xs bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl pl-9 pr-3 py-2 text-[#122F33] dark:text-white placeholder-slate-400 focus:outline-none focus:border-blue-500"
             />
           </div>
 
           <select
             value={statusFilter}
             onChange={e => setStatusFilter(e.target.value)}
-            className="p-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white"
+            className="p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl text-xs text-[#122F33] dark:text-white"
           >
             <option value="all">Все статусы</option>
             <option value="todo">Не начато</option>
@@ -186,7 +186,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
           <select
             value={selectedWeek}
             onChange={e => setSelectedWeek(e.target.value === 'all' ? 'all' : Number(e.target.value))}
-            className="p-2 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white"
+            className="p-2 bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl text-xs text-[#122F33] dark:text-white"
           >
             <option value="all">Все недели (1–13)</option>
             {Array.from({ length: 13 }, (_, i) => i + 1).map(w => (
@@ -194,7 +194,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             ))}
           </select>
 
-          <span className="text-xs text-slate-400 ml-auto">
+          <span className="text-xs text-[#506864] dark:text-[#9CB7B1] ml-auto">
             Найдено: <strong className="text-white">{filteredTasks.length}</strong>
           </span>
         </div>
@@ -204,7 +204,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
       {viewMode === 'list' ? (
         <div className="space-y-2.5">
           {filteredTasks.length === 0 ? (
-            <div className="p-8 text-center bg-slate-900/60 border border-slate-800 rounded-2xl text-xs text-slate-400">
+            <div className="p-8 text-center bg-white/90 dark:bg-[#112124]/75 border border-[#DBE6E1] dark:border-[#203A3E] rounded-2xl text-xs text-[#506864] dark:text-[#9CB7B1]">
               По выбранным фильтрам задач не найдено.
             </div>
           ) : (
@@ -219,12 +219,12 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                   onClick={() => onOpenTaskModal(task)}
                   className={`p-3.5 sm:p-4 rounded-xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                     task.status === 'done'
-                      ? 'bg-emerald-950/15 border-emerald-500/30 text-slate-300'
+                      ? 'bg-emerald-950/15 border-emerald-500/30 text-[#3B5553] dark:text-[#CBD9D5]'
                       : task.status === 'waiting_external'
                       ? 'bg-amber-950/20 border-amber-500/30 text-white'
                       : task.status === 'blocked'
                       ? 'bg-rose-950/20 border-rose-500/30 text-white'
-                      : 'bg-slate-900/80 border-slate-700/80 hover:border-slate-600 text-white'
+                      : 'bg-white/90 dark:bg-[#112124]/85 border-[#DBE6E1] dark:border-[#28484D] hover:border-slate-600 text-white'
                   }`}
                 >
                   <div className="flex-1 min-w-0">
@@ -236,14 +236,14 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                       }`}>
                         {task.ownerRole === 'founder' ? 'Основатель' : 'Супруга'}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-[#506864] dark:text-[#9CB7B1]">
                         День {task.dayNumber} ({formatShortDate(task.scheduledDate)})
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-[#506864] dark:text-[#9CB7B1]">
                         · {task.workstream}
                       </span>
                       {stepTotal > 0 && (
-                        <span className="text-[11px] font-semibold text-slate-300">
+                        <span className="text-[11px] font-semibold text-[#3B5553] dark:text-[#CBD9D5]">
                           · {stepDone}/{stepTotal} шагов
                         </span>
                       )}
@@ -265,13 +265,13 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     </div>
 
                     <h3 className={`text-sm sm:text-base font-bold leading-snug ${
-                      task.status === 'done' ? 'line-through text-slate-400' : 'text-white'
+                      task.status === 'done' ? 'line-through text-[#506864] dark:text-[#9CB7B1]' : 'text-white'
                     }`}>
                       {task.title}
                     </h3>
 
                     {task.guide?.why && (
-                      <p className="text-xs text-slate-300 mt-1 line-clamp-1">
+                      <p className="text-xs text-[#3B5553] dark:text-[#CBD9D5] mt-1 line-clamp-1">
                         {task.guide.why}
                       </p>
                     )}
@@ -298,7 +298,7 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
         /* Kanban View */
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 overflow-x-auto pb-4">
           {[
-            { id: 'todo', title: 'Не начато', color: 'border-slate-700 bg-slate-900/60' },
+            { id: 'todo', title: 'Не начато', color: 'border-[#DBE6E1] dark:border-[#28484D] bg-white/90 dark:bg-[#112124]/75' },
             { id: 'in_progress', title: 'В работе', color: 'border-indigo-800/40 bg-indigo-950/20' },
             { id: 'waiting_external', title: 'Ждём ответ', color: 'border-amber-800/40 bg-amber-950/20' },
             { id: 'done', title: 'Выполнено', color: 'border-emerald-800/40 bg-emerald-950/20' }
@@ -306,9 +306,9 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
             const colTasks = filteredTasks.filter(t => t.status === col.id);
             return (
               <div key={col.id} className={`rounded-2xl border p-3 flex flex-col min-h-[300px] ${col.color}`}>
-                <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-800 text-xs font-bold text-white">
+                <div className="flex items-center justify-between pb-2 mb-3 border-b border-[#DBE6E1] dark:border-[#203A3E] text-xs font-bold text-[#122F33] dark:text-white">
                   <span>{col.title}</span>
-                  <span className="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-mono">
+                  <span className="px-2 py-0.5 rounded-full bg-[#F0F5F1] dark:bg-[#162B2E] text-[#3B5553] dark:text-[#CBD9D5] font-mono">
                     {colTasks.length}
                   </span>
                 </div>
@@ -317,15 +317,15 @@ export const RoadmapView: React.FC<RoadmapViewProps> = ({
                     <div
                       key={task.id}
                       onClick={() => onOpenTaskModal(task)}
-                      className="p-3 bg-slate-900/90 border border-slate-700/80 hover:border-blue-500 rounded-xl cursor-pointer transition shadow-sm space-y-1.5"
+                      className="p-3 bg-white/90 dark:bg-[#112124]/90 border border-[#DBE6E1] dark:border-[#28484D] hover:border-blue-500 rounded-xl cursor-pointer transition shadow-sm space-y-1.5"
                     >
-                      <div className="flex items-center justify-between text-[10px] text-slate-400">
+                      <div className="flex items-center justify-between text-[10px] text-[#506864] dark:text-[#9CB7B1]">
                         <span className={task.ownerRole === 'founder' ? 'text-blue-400 font-semibold' : 'text-purple-400 font-semibold'}>
                           {task.ownerRole === 'founder' ? 'Основатель' : 'Супруга'}
                         </span>
                         <span>День {task.dayNumber}</span>
                       </div>
-                      <h4 className="text-xs font-bold text-white line-clamp-2">
+                      <h4 className="text-xs font-bold text-[#122F33] dark:text-white line-clamp-2">
                         {task.title}
                       </h4>
                     </div>

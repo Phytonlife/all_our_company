@@ -62,17 +62,17 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
     <div className="space-y-5 pb-16">
       
       {/* Header */}
-      <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/40 border border-slate-800 p-4 sm:p-5 shadow-sm">
+      <div className="rounded-2xl bg-gradient-to-br from-[#EFF8F5] dark:from-[#112124] via-white dark:via-[#112124] to-[#E2EEFF]/60 dark:to-[#152D46]/60 border border-[#DBE6E1] dark:border-[#203A3E] p-4 sm:p-5 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-medium text-emerald-400">
               <DollarSign className="w-3.5 h-3.5" />
               <span>Финансовый учёт и юнит-экономика • Казахстан (KZT)</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white mt-1">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#122F33] dark:text-white mt-1">
               Финансы, расходы и себестоимость
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
+            <p className="text-xs sm:text-sm text-[#506864] dark:text-[#9CB7B1] mt-0.5">
               Только подтверждённые доходы и контролируемые расходы. Никаких вымышленных показателей выручки.
             </p>
           </div>
@@ -87,33 +87,33 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
         </div>
 
         {/* Top Financial Dashboard Cards */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-slate-800 text-xs">
-          <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">
-            <span className="text-slate-400">Фактическая выручка:</span>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-[#DBE6E1] dark:border-[#203A3E] text-xs">
+          <div className="p-3 rounded-xl bg-[#F0F5F1] dark:bg-[#162B2E]/60 border border-[#DBE6E1] dark:border-[#28484D]/70">
+            <span className="text-[#506864] dark:text-[#9CB7B1]">Фактическая выручка:</span>
             <div className="text-lg font-bold text-emerald-400 font-mono mt-0.5">
               {totalActualRevenueKZT.toLocaleString('ru-RU')} ₸
             </div>
             <span className="text-[10px] text-slate-500">{paidClientsCount} оплаченных клиентов</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">
-            <span className="text-slate-400">Текущий MRR:</span>
-            <div className="text-lg font-bold text-white font-mono mt-0.5">
+          <div className="p-3 rounded-xl bg-[#F0F5F1] dark:bg-[#162B2E]/60 border border-[#DBE6E1] dark:border-[#28484D]/70">
+            <span className="text-[#506864] dark:text-[#9CB7B1]">Текущий MRR:</span>
+            <div className="text-lg font-bold text-[#122F33] dark:text-white font-mono mt-0.5">
               {mrrActualKZT.toLocaleString('ru-RU')} ₸
             </div>
             <span className="text-[10px] text-slate-500">Регулярная месячная выручка</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">
-            <span className="text-slate-400">Сумма расходов:</span>
+          <div className="p-3 rounded-xl bg-[#F0F5F1] dark:bg-[#162B2E]/60 border border-[#DBE6E1] dark:border-[#28484D]/70">
+            <span className="text-[#506864] dark:text-[#9CB7B1]">Сумма расходов:</span>
             <div className="text-lg font-bold text-amber-400 font-mono mt-0.5">
               {totalExpensesKZT.toLocaleString('ru-RU')} ₸
             </div>
             <span className="text-[10px] text-slate-500">Оплачено: {paidExpensesKZT.toLocaleString('ru-RU')} ₸</span>
           </div>
 
-          <div className="p-3 rounded-xl bg-slate-800/50 border border-slate-700/60">
-            <span className="text-slate-400">CAC (Стоимость привлечения):</span>
+          <div className="p-3 rounded-xl bg-[#F0F5F1] dark:bg-[#162B2E]/60 border border-[#DBE6E1] dark:border-[#28484D]/70">
+            <span className="text-[#506864] dark:text-[#9CB7B1]">CAC (Стоимость привлечения):</span>
             <div className="text-lg font-bold text-indigo-400 font-mono mt-0.5">
               {cacKZT > 0 ? `${cacKZT.toLocaleString('ru-RU')} ₸` : 'Расчёт после оплат'}
             </div>
@@ -123,13 +123,13 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
       </div>
 
       {/* Expenses Table */}
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-3">
-        <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
+      <div className="rounded-2xl bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#203A3E] p-4 sm:p-5 space-y-3">
+        <div className="flex items-center justify-between pb-2 border-b border-[#DBE6E1] dark:border-[#203A3E]">
+          <h3 className="text-sm font-bold text-[#122F33] dark:text-white flex items-center gap-2">
             <Wallet className="w-4 h-4 text-indigo-400" />
             Журнал расходов ({expenses.length})
           </h3>
-          <span className="text-xs text-slate-400">
+          <span className="text-xs text-[#506864] dark:text-[#9CB7B1]">
             Лимит недели: <strong>17 500 ₸</strong>
           </span>
         </div>
@@ -138,25 +138,25 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
           {expenses.map(exp => (
             <div 
               key={exp.id}
-              className="p-3.5 rounded-xl bg-slate-800/40 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+              className="p-3.5 rounded-xl bg-[#F0F5F1]/80 dark:bg-[#162B2E]/50 border border-[#DBE6E1] dark:border-[#203A3E] flex flex-col sm:flex-row sm:items-center justify-between gap-2"
             >
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-[11px]">
                   <span className="text-indigo-400 font-semibold">{exp.category}</span>
                   <span className="text-slate-500">·</span>
-                  <span className="text-slate-400 font-mono">{exp.date}</span>
+                  <span className="text-[#506864] dark:text-[#9CB7B1] font-mono">{exp.date}</span>
                   <span className="text-slate-500">·</span>
                   <span className={`px-1.5 py-0.2 rounded text-[10px] font-semibold ${
-                    exp.status === 'paid' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-700 text-slate-300'
+                    exp.status === 'paid' ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-700 text-[#3B5553] dark:text-[#CBD9D5]'
                   }`}>
                     {exp.status === 'paid' ? 'Оплачено' : exp.status === 'approved' ? 'Согласовано' : 'Запланировано'}
                   </span>
                 </div>
-                <h4 className="text-xs sm:text-sm font-semibold text-white">{exp.description}</h4>
+                <h4 className="text-xs sm:text-sm font-semibold text-[#122F33] dark:text-white">{exp.description}</h4>
               </div>
 
               <div className="text-right shrink-0">
-                <span className="text-sm sm:text-base font-bold text-white font-mono">
+                <span className="text-sm sm:text-base font-bold text-[#122F33] dark:text-white font-mono">
                   {exp.amountKZT.toLocaleString('ru-RU')} ₸
                 </span>
               </div>
@@ -168,29 +168,29 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
       {/* Add Expense Modal */}
       {showAddExpenseModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 shadow-2xl text-slate-100 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-              <h3 className="font-bold text-base text-white">Внести статью расхода</h3>
-              <button onClick={() => setShowAddExpenseModal(false)} className="text-slate-400 hover:text-white">✕</button>
+          <div className="w-full max-w-md rounded-2xl bg-white dark:bg-[#112124] border border-[#DBE6E1] dark:border-[#28484D] p-6 shadow-2xl text-[#122F33] dark:text-[#EDF6F3] space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#DBE6E1] dark:border-[#203A3E]">
+              <h3 className="font-bold text-base text-[#122F33] dark:text-white">Внести статью расхода</h3>
+              <button onClick={() => setShowAddExpenseModal(false)} className="text-[#506864] dark:text-[#9CB7B1] hover:text-white">✕</button>
             </div>
 
             <div className="space-y-3 text-xs sm:text-sm">
               <div className="space-y-1">
-                <label className="text-slate-300 font-medium">Сумма в тенге (KZT):</label>
+                <label className="text-[#3B5553] dark:text-[#CBD9D5] font-medium">Сумма в тенге (KZT):</label>
                 <input
                   type="number"
                   value={amountKZT}
                   onChange={(e) => setAmountKZT(Number(e.target.value))}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white font-mono"
+                  className="w-full bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl px-3 py-2 text-[#122F33] dark:text-white font-mono"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-slate-300 font-medium">Категория расхода:</label>
+                <label className="text-[#3B5553] dark:text-[#CBD9D5] font-medium">Категория расхода:</label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as any)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-white text-xs"
+                  className="w-full bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl px-2.5 py-2 text-[#122F33] dark:text-white text-xs"
                 >
                   <option value="Реклама Meta/Insta">Реклама Meta/Insta</option>
                   <option value="Контент / Видео">Контент / Видео</option>
@@ -203,22 +203,22 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="text-slate-300 font-medium">Описание статьи:</label>
+                <label className="text-[#3B5553] dark:text-[#CBD9D5] font-medium">Описание статьи:</label>
                 <input
                   type="text"
                   placeholder="Например: Продление домена / тестовый рекламный бюджет"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white"
+                  className="w-full bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl px-3 py-2 text-[#122F33] dark:text-white"
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="text-slate-300 font-medium">Статус платежа:</label>
+                <label className="text-[#3B5553] dark:text-[#CBD9D5] font-medium">Статус платежа:</label>
                 <select
                   value={status}
                   onChange={(e) => setStatus(e.target.value as any)}
-                  className="w-full bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-2 text-white text-xs"
+                  className="w-full bg-[#F0F5F1] dark:bg-[#162B2E] border border-[#DBE6E1] dark:border-[#28484D] rounded-xl px-2.5 py-2 text-[#122F33] dark:text-white text-xs"
                 >
                   <option value="planned">Запланировано</option>
                   <option value="approved">Согласовано Founder</option>
@@ -227,10 +227,10 @@ export const FinanceView: React.FC<FinanceViewProps> = ({
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-[#DBE6E1] dark:border-[#203A3E]">
               <button
                 onClick={() => setShowAddExpenseModal(false)}
-                className="px-4 py-2 text-xs text-slate-400 hover:text-white"
+                className="px-4 py-2 text-xs text-[#506864] dark:text-[#9CB7B1] hover:text-white"
               >
                 Отмена
               </button>

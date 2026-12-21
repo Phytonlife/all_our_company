@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, CalendarCheck2, Users, Wallet, Menu, MapPin, Presentation, Briefcase } from 'lucide-react';
+import { Home, Megaphone, Users, Wallet, Menu, MapPin, Presentation, Briefcase } from 'lucide-react';
 import type { SystemRole } from '../types/growth4';
 
 interface BottomNavProps {
@@ -28,10 +28,10 @@ export const BottomNav: React.FC<BottomNavProps> = ({
         { id: 'commissions', label: 'Доход', icon: Wallet, badge: null },
       ]
     : [
-        { id: 'hq', label: 'Главная', icon: Home, badge: null },
-        { id: 'today', label: 'Сегодня', icon: CalendarCheck2, badge: todayCount > 0 ? todayCount : null },
-        { id: 'delegation', label: 'Команда', icon: Users, badge: null },
-        { id: 'commissions', label: 'Финансы', icon: Wallet, badge: null },
+        { id: 'hq', label: 'Главная', icon: Home, badge: todayCount > 0 ? todayCount : null },
+        { id: 'promotion-machine', label: 'Продвиж.', icon: Megaphone, badge: null },
+        { id: 'sales-field', label: 'Продажи', icon: MapPin, badge: null },
+        { id: 'org-partners', label: 'Команда', icon: Users, badge: null },
         { id: 'menu', label: 'Ещё', icon: Menu, badge: null },
       ];
 

@@ -14,11 +14,11 @@ export default defineConfig(() => {
         includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'icon.svg'],
         manifest: {
           id: '/',
-          name: 'Growth OS Kazakhstan',
-          short_name: 'GrowthOS',
-          description: 'Личная система управления B2B SaaS в Казахстане: 90 дней, CRM, мероприятия, финансы, Company Ops & Product Engineering.',
-          theme_color: '#0f172a',
-          background_color: '#0f172a',
+          name: '6AI Growth OS Kazakhstan',
+          short_name: '6AI GrowthOS',
+          description: 'Система продвижения и управления ростом 6AI в Казахстане: 30 каналов, партнёры, практикумы, CRM, финансы и масштабирование.',
+          theme_color: '#F6F9F6',
+          background_color: '#F6F9F6',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: '/',
@@ -46,6 +46,9 @@ export default defineConfig(() => {
         },
         workbox: {
           maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          cleanupOutdatedCaches: true,
+          clientsClaim: true,
+          skipWaiting: true,
         },
         devOptions: {
           enabled: false,
